@@ -359,7 +359,7 @@
     navigator.serviceWorker.register('./sw.js').then(function (reg) {
       if (reg.waiting && navigator.serviceWorker.controller) banner(reg.waiting);
       reg.addEventListener('updatefound', function () { var w = reg.installing; if (!w) return; w.addEventListener('statechange', function () { if (w.state === 'installed' && navigator.serviceWorker.controller) banner(w); }); });
-      setInterval(function () { try { reg.update(); } catch (e) { } }, 3600000);
+      function up() { try { reg.update(); } catch (e) { } } up(); setInterval(up, 300000); document.addEventListener('visibilitychange', function () { if (!document.hidden) up(); });
     }).catch(function () { });
     var rl = false; navigator.serviceWorker.addEventListener('controllerchange', function () { if (rl) return; rl = true; location.reload(); });
   }
