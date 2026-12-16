@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Sekigahara</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#1b1713;color:#f1e9d8;font:14px/1.35 -apple-system,Segoe UI,Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#c3d{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:fixed;top:0;left:0;right:0;padding:max(6px,env(safe-area-inset-top)) 8px 6px;background:linear-gradient(#1b1713ee,#1b171300);pointer-events:none;font-size:12px}
+#h1{font-weight:600}#h2{opacity:.9}.s0{color:#e3c447}.s1{color:#c9c2b6}b.s1{color:#fff}
+#tools{position:fixed;right:6px;top:calc(max(6px,env(safe-area-inset-top)) + 34px);display:flex;flex-direction:column;flex-wrap:wrap-reverse;max-height:calc(100vh - 150px);gap:6px}
+#tools button{width:38px;height:38px;border-radius:19px;border:1px solid #6b5a45;background:#2b241dd9;color:#f1e9d8;font-size:16px}
+#log{display:none;position:fixed;left:6px;right:54px;top:calc(max(6px,env(safe-area-inset-top)) + 46px);max-height:34vh;overflow:auto;background:#1b1713e6;border:1px solid #6b5a45;border-radius:8px;padding:6px;font-size:12px;touch-action:pan-y}
+#hand{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;overflow-x:auto;padding:4px 6px max(4px,env(safe-area-inset-bottom));background:linear-gradient(#1b171300,#1b1713f2);touch-action:pan-x}
+.hc{flex:0 0 auto;transition:transform .12s}.hc.up{transform:translateY(-12px)}.card{width:62px;height:88px;background-repeat:no-repeat;border-radius:5px;border:1px solid #000;background-color:#222}.card.big{width:min(70vw,300px);height:calc(min(70vw,300px)*1.42);margin:8px auto}
+#actbar{display:none;position:fixed;left:6px;right:6px;bottom:calc(98px + env(safe-area-inset-bottom));background:#2b241df2;border:1px solid #6b5a45;border-radius:10px;padding:8px;gap:8px;flex-wrap:wrap;align-items:center}.at{flex:1 1 100%}.err{color:#ff8a7a}
+#toast{display:none;position:fixed;left:8px;right:8px;top:calc(max(6px,env(safe-area-inset-top)) + 46px);background:#2b241df2;border:1px solid #6b5a45;border-radius:8px;padding:8px;z-index:5;pointer-events:none}
+#modals{position:fixed;inset:0;z-index:40;pointer-events:none}.mback{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:pan-y}
+.mbox{position:relative;background:#2b241d;border:1px solid #8a7656;border-radius:12px;width:min(92vw,520px);max-height:88vh;display:flex;flex-direction:column}.mbox.wide{width:min(96vw,760px)}
+.mh{padding:10px 40px 8px 14px;font-weight:700;font-size:15px;border-bottom:1px solid #4a3f31}.mbody{padding:10px 14px;overflow:auto;-webkit-overflow-scrolling:touch}.mx{position:absolute;top:6px;right:8px;width:30px;height:30px;border-radius:15px;border:0;background:#4a3f31;color:#fff}
+.btn{background:#4a3f31;color:#f1e9d8;border:1px solid #8a7656;border-radius:8px;padding:9px 14px;font-size:14px;margin:3px}.btn.ok{background:#8a6d1f;border-color:#e3c447;color:#fff}.btn.sec{background:#3a322a}.btn.big{display:block;width:100%;text-align:left;padding:12px;margin:6px 0}.btn small{display:block;opacity:.75;font-weight:400;margin-top:2px}.btn:disabled{opacity:.4}.btn.tog.sel{background:#8a6d1f;border-color:#e3c447}
+.prow,.crow,.pcs{display:flex;flex-wrap:wrap;gap:8px}.pcs{gap:4px}.pcell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border:1px solid #4a3f31;border-radius:8px;width:112px}.pcell.on{border-color:#e3c447;background:#3b3220}.pl{font-size:11px;text-align:center;opacity:.85}
+.pimg{position:relative;width:96px;height:48px;background-size:100% 100%;border-radius:5px;border:1px solid #000;flex:0 0 auto}.pcs .pimg{width:62px;height:31px}.pimg.blank0{background:#e3c447;color:#000;display:flex;align-items:center;justify-content:center;font-weight:700}.pimg.blank1{background:#3a3631;display:flex;align-items:center;justify-content:center;font-weight:700}.pimg.disk{background:#e3c447;color:#000;display:flex;align-items:center;justify-content:center;font-size:28px;height:48px;width:48px;border-radius:24px}
+.ptag{position:absolute;right:2px;bottom:0;background:#000b;border-radius:4px;padding:0 3px;font-size:10px}.imp{position:absolute;left:1px;top:0;background:#b02a2a;border-radius:4px;padding:0 3px;font-size:10px}
+.cwrap{border:2px solid transparent;border-radius:8px}.cwrap.on{border-color:#e3c447}.cwrap.dim{opacity:.35}.cwrap .card{width:84px;height:119px}.cnt,.sub,.sub2{opacity:.8;font-size:12px;margin:6px 0}.ctr{display:flex;flex-wrap:wrap;margin-top:8px}
+.tbl{border-collapse:collapse;width:100%;margin:6px 0}.tbl td,.tbl th{border:1px solid #4a3f31;padding:5px 8px;text-align:left}.orow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.ol{font-weight:600;min-width:130px}h4{margin:10px 0 4px}
+.bp{display:flex;gap:10px;flex-wrap:wrap}.bcol{flex:1 1 220px;min-height:50px}.bh{font-weight:600;margin-bottom:4px}
+#menu{position:fixed;inset:0;background:#1b1713f2;display:flex;align-items:center;justify-content:center;z-index:30}#menucard{width:min(92vw,460px);padding:20px;max-height:92vh;overflow:auto;touch-action:pan-y}#menucard h1{margin:0;font-size:34px;letter-spacing:2px;color:#e3c447}.seg{margin:12px 0}.sl{font-size:12px;opacity:.75;margin-bottom:2px}
+#rlast{display:none;position:fixed;left:8px;top:calc(max(6px,env(safe-area-inset-top)) + 46px);width:min(62vw,300px);max-height:30vh;overflow:auto;background:#2b241de6;border:1px solid #ff7a1a;border-radius:8px;padding:6px 8px;font-size:12px;z-index:3;touch-action:pan-y}#rlast .rlh{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}#rlast button{background:#4a3f31;color:#fff;border:0;border-radius:10px;width:22px;height:22px;font-size:11px}#rlast div{margin:1px 0}
+.mfoot{display:flex;gap:6px;padding:4px 10px 8px;border-top:1px solid #4a3f31}.mfoot .btn{padding:6px 10px;font-size:12px;margin:0}
+#tools #bSpeed{font-size:13px;font-weight:700}
+#cap{display:none;position:fixed;left:8px;right:56px;top:calc(max(6px,env(safe-area-inset-top)) + 46px);background:#2b241df2;border:1px solid #e3c447;border-radius:8px;padding:6px 10px;z-index:4;pointer-events:none;font-size:13px}
+#rp{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));background:#2b241df2;border:1px solid #e3c447;border-radius:10px;padding:6px 10px;gap:8px;align-items:center;z-index:25;white-space:nowrap}
+.dv{position:fixed;inset:0;z-index:40;background:#1b1713;display:flex;flex-direction:column;user-select:text;-webkit-user-select:text}
+.dvh{padding:max(6px,env(safe-area-inset-top)) 8px 6px;border-bottom:1px solid #4a3f31;background:#2b241d}.dvr{display:flex;gap:6px;align-items:center;margin:3px 0}.dvr.chips{flex-wrap:wrap}
+.dvsel,.dvin{flex:1 1 auto;min-width:0;background:#1b1713;color:#f1e9d8;border:1px solid #8a7656;border-radius:8px;padding:8px;font-size:16px;-webkit-user-select:text;user-select:text}
+.dvc{font-size:12px;opacity:.85;white-space:nowrap;min-width:64px;text-align:center}.dvh .btn{margin:0;padding:8px 12px}.dvh .btn.chip{padding:4px 8px;font-size:12px}
+.dvs{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;padding:8px;background:#3a342c}
+.dp{margin:0 auto 12px}.dpi{position:relative;width:100%;background:#fff;box-shadow:0 2px 8px #000a}.dimg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hl{position:absolute;background:#ffe35a77;mix-blend-mode:multiply;border-radius:2px;pointer-events:none}.hl.cur{background:#ff7a1acc;outline:2px solid #d03b00}.dpn{text-align:center;font-size:11px;opacity:.7;margin-top:3px}
+
+/* ---- dispositivos y orientación ---- */
+.actsel{flex:1 1 55%;min-width:0;background:#3a3126;color:#f1e9d8;border:1px solid #6b5a45;border-radius:8px;padding:8px;font-size:14px}
+.code textarea{width:100%;box-sizing:border-box;background:#17130f;color:#f1e9d8;border:1px solid #6b5a45;border-radius:8px;padding:6px;font:11px monospace}
+.srow{display:flex;gap:6px;align-items:center;margin:6px 0}.srow .sinfo{flex:1;font-size:13px;text-align:left}.srow .btn{width:auto;margin:0;padding:8px 10px}
+body.phone.land #hand{left:auto;right:0;width:46vw;max-height:84px;background:#1b1713cc;border-radius:10px 0 0 0}
+body.phone.land .hc{transform:scale(.62);transform-origin:bottom left;margin-right:-34px}
+body.phone.land #tools{flex-direction:row;flex-wrap:wrap;right:6px;max-height:none;width:52vw;justify-content:flex-end}
+body.phone.land #tools button{width:32px;height:32px;font-size:14px}
+body.phone.land #actbar{left:6px;right:auto;width:44vw;bottom:6px;padding:6px;flex-wrap:nowrap;flex-direction:column;align-items:stretch}
+body.phone.land #cap,body.phone.land #rlast{left:6px;width:40vw}
+body.phone.land #cap{right:auto}
+body.phone.land .modal,body.phone.land .mcard{max-height:92vh}
+body.tablet #hand .hc{transform:scale(1.15);transform-origin:bottom left;margin-right:12px}
+body.tablet #tools button,body.desk #tools button{width:44px;height:44px;font-size:18px}
+body.desk #hand .hc{transform:scale(1.25);transform-origin:bottom left;margin-right:18px}
+body.desk #menucard,body.tablet #menucard{max-width:560px}
+body.desk #cap,body.desk #rlast{font-size:14px}
+</style></head><body>
+<canvas id="c3d"></canvas>
+<div id="hud"><div id="h1"></div><div id="h2"></div></div>
+<div id="tools"><button id="bTilt" title="Inclinación">⟂</button><button id="bReset" title="Centrar">◎</button><button id="bLog" title="Registro">≣</button><button id="bRules" title="Reglas">?</button><button id="bHide" title="Ver el mapa sin fichas / volver a mostrarlas">◼</button><button id="bUndo" title="Deshacer tu última acción de este turno">↶</button><button id="bReplay" title="Repetir el turno del rival">⟲</button><button id="bSpeed" title="Velocidad de la IA / repetición">x1</button><button id="bCam" title="Cámara guiada en el turno de la IA">🎥</button><button id="bDocs" title="Reglamento y hojas de ayuda (PDF)">📄</button><button id="bMenu" title="Menú">☰</button></div>
+<div id="cap"></div><div id="rlast"></div><div id="rp"></div><div id="log"></div><div id="toast"></div><div id="actbar"></div><div id="hand"></div><div id="modals"></div>
+<div id="menu"><div id="menucard"></div></div>
+<script>/*THREE*/</script><script>/*DATA*/</script><script>/*ENGINE*/</script><script>/*AI*/</script><script>/*ASSETS*/</script><script>/*LEVELS*/</script><script>/*DOCS*/</script><script>/*UI*/</script><script>/*EXTRAS*/</script><script>/*NUBE*/</script>
+</body></html>
