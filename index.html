@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b1713"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png"><meta charset="utf-8">
+<html lang="es"><head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#241a14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><title>Sekigahara</title>
 <style>
@@ -14,7 +14,7 @@
 .hc{flex:0 0 auto;transition:transform .12s}.hc.up{transform:translateY(-12px)}.card{width:62px;height:88px;background-repeat:no-repeat;border-radius:5px;border:1px solid #000;background-color:#222}.card.big{width:min(70vw,300px);height:calc(min(70vw,300px)*1.42);margin:8px auto}
 #actbar{display:none;position:fixed;left:6px;right:6px;bottom:calc(98px + env(safe-area-inset-bottom));background:#2b241df2;border:1px solid #6b5a45;border-radius:10px;padding:8px;gap:8px;flex-wrap:wrap;align-items:center}.at{flex:1 1 100%}.err{color:#ff8a7a}
 #toast{display:none;position:fixed;left:8px;right:8px;top:calc(max(6px,env(safe-area-inset-top)) + 46px);background:#2b241df2;border:1px solid #6b5a45;border-radius:8px;padding:8px;z-index:5;pointer-events:none}
-#modals{position:fixed;inset:0;z-index:40;pointer-events:none}.mback{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:pan-y}
+#modals{position:fixed;inset:0;z-index:40;pointer-events:none}.mback{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:pan-y}.mback.min{background:transparent;pointer-events:none;align-items:flex-start;justify-content:flex-start;padding:max(74px,calc(env(safe-area-inset-top) + 60px)) 0 0 8px}.mbox.min{pointer-events:auto;width:auto;max-width:78vw;box-shadow:0 4px 14px #000b}.mbox.min .mbody,.mbox.min .mfoot{display:none}.mbox.min .mh{border-bottom:0}.mh{touch-action:none;cursor:grab;display:flex;align-items:center;gap:8px}.mmn{flex:none;width:30px;height:30px;border-radius:15px;border:1px solid #8a7656;background:#4a3f31;color:#fff;font-size:14px;padding:0}
 .mbox{position:relative;background:#2b241d;border:1px solid #8a7656;border-radius:12px;width:min(92vw,520px);max-height:88vh;display:flex;flex-direction:column}.mbox.wide{width:min(96vw,760px)}
 .mh{padding:10px 40px 8px 14px;font-weight:700;font-size:15px;border-bottom:1px solid #4a3f31}.mbody{padding:10px 14px;overflow:auto;-webkit-overflow-scrolling:touch}.mx{position:absolute;top:6px;right:8px;width:30px;height:30px;border-radius:15px;border:0;background:#4a3f31;color:#fff}
 .btn{background:#4a3f31;color:#f1e9d8;border:1px solid #8a7656;border-radius:8px;padding:9px 14px;font-size:14px;margin:3px}.btn.ok{background:#8a6d1f;border-color:#e3c447;color:#fff}.btn.sec{background:#3a322a}.btn.big{display:block;width:100%;text-align:left;padding:12px;margin:6px 0}.btn small{display:block;opacity:.75;font-weight:400;margin-top:2px}.btn:disabled{opacity:.4}.btn.tog.sel{background:#8a6d1f;border-color:#e3c447}
@@ -25,6 +25,7 @@
 .tbl{border-collapse:collapse;width:100%;margin:6px 0}.tbl td,.tbl th{border:1px solid #4a3f31;padding:5px 8px;text-align:left}.orow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.ol{font-weight:600;min-width:130px}h4{margin:10px 0 4px}
 .bp{display:flex;gap:10px;flex-wrap:wrap}.bcol{flex:1 1 220px;min-height:50px}.bh{font-weight:600;margin-bottom:4px}
 #menu{position:fixed;inset:0;background:#1b1713f2;display:flex;align-items:center;justify-content:center;z-index:30}#menucard{width:min(92vw,460px);padding:20px;max-height:92vh;overflow:auto;touch-action:pan-y}#menucard h1{margin:0;font-size:34px;letter-spacing:2px;color:#e3c447}.seg{margin:12px 0}.sl{font-size:12px;opacity:.75;margin-bottom:2px}
+#menu{flex-direction:column;justify-content:flex-start;background:radial-gradient(ellipse at 50% 0%,#4a3321 0%,#241a14 55%,#17110d 100%)!important;overflow:hidden}#cover{position:absolute;left:0;top:0;width:100%;height:46vh;z-index:0}.cv-shade{position:absolute;left:0;right:0;top:0;height:46vh;background:linear-gradient(transparent 55%,#241a14 100%);z-index:1;pointer-events:none}.cv-title{position:relative;z-index:2;text-align:center;padding-top:max(14px,env(safe-area-inset-top));pointer-events:none;height:46vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:10px}.cv-eye{font-size:11px;letter-spacing:3px;color:#d9b97a;opacity:.85}.cv-title h1{margin:0;font-size:40px!important;letter-spacing:7px!important;color:#f1e9d8!important;text-shadow:0 2px 12px #000a}.cv-title h1 span{color:#e3c447}.cv-sub{font-size:13px;color:#e8d6b0;margin-top:2px}#menucard.cozy{position:relative;z-index:2;width:min(94vw,460px);margin:0 auto;flex:1;max-height:none;background:#2d1f2acc;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #c9893a55;border-radius:22px 22px 0 0;box-shadow:0 -6px 30px #0007;padding:16px 18px 24px}#menucard .start{display:block;width:100%;font-size:19px;padding:15px;margin:14px 0 10px;border-radius:16px;border:0;color:#fff;background:linear-gradient(#ff9a3c,#e0661a);box-shadow:0 5px 0 #8f3f0c,0 8px 16px #0006;transition:transform .08s,box-shadow .08s}#menucard .start:active{transform:translateY(4px);box-shadow:0 1px 0 #8f3f0c}#menucard .fold{margin:8px 0;border:1px solid #c9893a44;border-radius:14px;padding:6px 10px;background:#00000026}#menucard .fold summary{cursor:pointer;padding:6px 2px;color:#f1e9d8}#menucard .tog{border-radius:14px}.svbox{margin-top:12px}@media (orientation:landscape) and (max-height:600px){#menu{flex-direction:row}#cover{width:48%;height:100%}.cv-shade{width:48%;height:100%;background:linear-gradient(90deg,transparent 60%,#241a14 100%)}.cv-title{width:48%;height:100%;padding-bottom:18px}#menucard.cozy{width:52%;max-width:none;margin:0;height:100%;max-height:100vh;border-radius:22px 0 0 22px;overflow:auto}}
 #rlast{display:none;position:fixed;left:8px;top:calc(max(6px,env(safe-area-inset-top)) + 46px);width:min(62vw,300px);max-height:30vh;overflow:auto;background:#2b241de6;border:1px solid #ff7a1a;border-radius:8px;padding:6px 8px;font-size:12px;z-index:3;touch-action:pan-y}#rlast .rlh{display:flex;justify-content:space-between;gap:8px;margin-bottom:3px}#rlast button{background:#4a3f31;color:#fff;border:0;border-radius:10px;width:22px;height:22px;font-size:11px}#rlast div{margin:1px 0}
 .mfoot{display:flex;gap:6px;padding:4px 10px 8px;border-top:1px solid #4a3f31}.mfoot .btn{padding:6px 10px;font-size:12px;margin:0}
 #tools #bSpeed{font-size:13px;font-weight:700}
@@ -1588,6 +1589,17 @@ body.desk #cap,body.desk #rlast{font-size:14px}
     return new Promise(function (resolve) {
       var back = el('div', 'mback'), box = el('div', 'mbox' + (opts.wide ? ' wide' : ''));
       var h = el('div', 'mh', title); box.appendChild(h);
+      var mn = el('button', 'mmn', '▁'); mn.title = 'Minimizar para ver el mapa'; h.insertBefore(mn, h.firstChild);
+      var dx = 0, dy = 0, mini = false;
+      function place() { box.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; }
+      mn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      mn.addEventListener('click', function (e) { e.stopPropagation(); mini = !mini; back.classList.toggle('min', mini); box.classList.toggle('min', mini); mn.textContent = mini ? '▢' : '▁'; mn.title = mini ? 'Restaurar' : 'Minimizar para ver el mapa'; dx = dy = 0; place(); });
+      h.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return; e.stopPropagation(); var sx = e.clientX, sy = e.clientY, ox = dx, oy = dy; try { h.setPointerCapture(e.pointerId); } catch (x) { }
+        function mv(ev) { var r = box.getBoundingClientRect(), nx = ox + ev.clientX - sx, ny = oy + ev.clientY - sy; var cx = r.left - dx + nx, cy = r.top - dy + ny; if (cx > -r.width + 60 && cx < innerWidth - 60) dx = nx; if (cy > -10 && cy < innerHeight - 40) dy = ny; place(); }
+        function up() { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); }
+        h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+      });
       if (opts.close) { var x = el('button', 'mx', '✕'); x.onclick = function (e) { e.stopPropagation(); done(opts.closeVal); }; box.appendChild(x); }
       var body = el('div', 'mbody'); box.appendChild(body); back.appendChild(box); $('modals').appendChild(back);
       back.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); back.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -2236,28 +2248,57 @@ body.desk #cap,body.desk #rlast{font-size:14px}
   function menu() {
     $('menu').style.display = 'flex'; $('menu').style.backgroundImage = 'linear-gradient(#1b1713d9,#1b1713f7),url(' + A.map + ')'; var m = $('menucard'); m.innerHTML = '';
     try { var old = JSON.parse(localStorage.getItem('seki_save') || 'null'); if (old && old.v === 3) { var a0 = readSaves(); a0.push({ v: 3, id: 'old', seed: old.seed, human: old.human, level: old.level, resp: (old.resp || []).map(function (e) { return e && e.r !== undefined ? e.r : e; }), t: Date.now(), wk: 0, turn: '' , vp: [0, 0] }); writeSaves(a0); } localStorage.removeItem('seki_save'); } catch (e) { }
-    m.appendChild(el('h1', '', 'Sekigahara')); m.appendChild(el('div', 'sub2', 'La unificación de Japón · reglamento 2016'));
-    var saves = readSaves();
+    coverInit();
+    var saves = readSaves(), svBox = el('div', 'svbox');
     if (saves.length) {
-      m.appendChild(el('h4', '', 'Partidas guardadas'));
+      svBox.appendChild(el('h4', '', 'Partidas guardadas'));
       saves.forEach(function (sv) {
         var row = el('div', 'srow'), info = el('div', 'sinfo', '<b>' + (sv.human === 1 ? 'Tokugawa' : 'Ishida') + '</b> vs IA ' + AI.LEVELS[sv.level].name + (sv.wk ? ' · Semana ' + sv.wk + ' · Turno ' + sv.turn : '') + '<br><small>' + (sv.wk ? 'PV ' + sv.vp[0] + ' – ' + sv.vp[1] + ' · ' : '') + ago(sv.t) + ' · ' + sv.resp.length + ' decisiones</small>');
         row.appendChild(info);
         row.appendChild(btn('Continuar', function () { S.fast = true; startGame({ human: sv.human, level: sv.level, seed: sv.seed, saveId: sv.id, replay: sv.resp.map(function (r) { return { r: r }; }) }); S.fast = false; }, 'ok'));
         row.appendChild(btn('🗑', function () { if (confirm('¿Borrar esta partida guardada?')) { deleteSave(sv.id); menu(); } }, 'sec'));
-        m.appendChild(row);
+        svBox.appendChild(row);
       });
     }
-    m.appendChild(el('h4', '', 'Nueva partida'));
+    m.className = 'cozy';
     var side = 1, level = 'medio';
     function seg(name, items, init, cb) { var d = el('div', 'seg'); d.appendChild(el('div', 'sl', name)); var bs = []; items.forEach(function (it) { var b = btn(it.t, function () { bs.forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); cb(it.v); }, 'tog' + (it.v === init ? ' sel' : '')); bs.push(b); d.appendChild(b); }); m.appendChild(d); }
     seg('Tu bando', [{ t: 'Tokugawa (negro)', v: 1 }, { t: 'Ishida (dorado)', v: 0 }], 1, function (v) { side = v; });
     seg('Dificultad de la IA', [{ t: 'Fácil', v: 'facil' }, { t: 'Medio', v: 'medio' }, { t: 'Difícil', v: 'dificil' }], 'medio', function (v) { level = v; });
-    m.appendChild(btn('Empezar partida contra la IA', function () { startGame({ human: side, level: level, seed: (Math.random() * 1e9) | 0 }); }, 'ok big'));
-    m.appendChild(btn('🌐 Jugar online contra otra persona (2 jugadores)', function () { onlineMenu(); }, 'sec big'));
-    m.appendChild(toggleBtn('Confirmar mis acciones', function () { return S.confirmOn; }, setConfirm));
-    m.appendChild(btn('📄 Reglamento y hojas de ayuda (PDF)', function () { openDocs(); }, 'sec'));
-    m.appendChild(el('p', 'sub', 'La IA se entrena por autoaprendizaje (REINFORCE): sus decisiones opcionales salen de una política aprendida y sigue aprendiendo con cada partida tuya. Arrastra para mover el mapa, pellizca o rueda para el zoom, botón derecho para girar. Doble toque en una carta: zoom; doble toque en un lugar del mapa: todas sus unidades.'));
+    var st = btn('▶ Empezar la partida', function () { startGame({ human: side, level: level, seed: (Math.random() * 1e9) | 0 }); }, 'ok big start'); st.id = 'start'; m.appendChild(st);
+    var d1 = el('details', 'fold'); d1.appendChild(el('summary', '', '🛠 Opciones de la partida'));
+    d1.appendChild(toggleBtn('Confirmar mis acciones', function () { return S.confirmOn; }, setConfirm));
+    d1.appendChild(btn('📄 Reglamento y hojas de ayuda (PDF)', function () { openDocs(); }, 'sec'));
+    d1.appendChild(el('p', 'sub', 'La IA se entrena por autoaprendizaje (REINFORCE): sus decisiones opcionales salen de una política aprendida y sigue aprendiendo con cada partida tuya. Arrastra para mover el mapa, pellizca o rueda para el zoom, botón derecho para girar. Doble toque en una carta: zoom; doble toque en un lugar del mapa: todas sus unidades.'));
+    m.appendChild(d1);
+    var d2 = el('details', 'fold'); d2.appendChild(el('summary', '', '🌐 Jugar online')); d2.appendChild(btn('Jugar online contra otra persona (2 jugadores)', function () { onlineMenu(); }, 'sec big')); m.appendChild(d2);
+    if (saves.length) m.appendChild(svBox);
+  }
+  /* ---- carátula: tablero con bloques Tokugawa (negro) e Ishida (dorado) girando, con las imágenes del propio juego ---- */
+  var cov = null;
+  function coverInit() {
+    var menuEl = $('menu'); if (cov) { cov.on = true; return; }
+    var cv = document.createElement('canvas'); cv.id = 'cover'; menuEl.insertBefore(cv, menuEl.firstChild);
+    var sh = el('div', 'cv-shade'); menuEl.insertBefore(sh, cv.nextSibling);
+    var tt = el('div', 'cv-title', '<div class="cv-eye">GMT · reglamento 2016</div><h1>SEKI<span>GAHARA</span></h1><div class="cv-sub">☕ La unificación de Japón · 1600</div>'); menuEl.insertBefore(tt, sh.nextSibling);
+    var r = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); r.setClearColor(0, 0);
+    var sc = new THREE.Scene(), ca = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    sc.add(new THREE.HemisphereLight(0xffe7c2, 0x3a2a1a, 0.95)); var dl = new THREE.DirectionalLight(0xffb55e, 0.9); dl.position.set(4, 7, 3); sc.add(dl); var bl = new THREE.DirectionalLight(0x7fa3ff, 0.35); bl.position.set(-5, 3, -4); sc.add(bl);
+    var grp = new THREE.Group(); sc.add(grp);
+    var mapT = new THREE.TextureLoader().load(A.map);
+    var disc = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.3, 0.18, 64), [new THREE.MeshLambertMaterial({ color: 0x6b5320 }), new THREE.MeshLambertMaterial({ map: mapT }), new THREE.MeshLambertMaterial({ color: 0x6b5320 })]); grp.add(disc);
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.07, 12, 80), new THREE.MeshLambertMaterial({ color: 0xe3c447 })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.09; grp.add(rim);
+    function kan(ch, bg, fg) { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 128, 128); x.fillStyle = fg; x.font = 'bold 84px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 64, 70); return new THREE.CanvasTexture(c); }
+    function block(px, pz, ry, dark, ch) {
+      var col = dark ? 0x1d1a17 : 0xc9a22c, side = new THREE.MeshLambertMaterial({ color: col }), top = new THREE.MeshLambertMaterial({ map: dark ? kan(ch, '#1d1a17', '#e3c447') : kan(ch, '#c9a22c', '#241d12') });
+      var m = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.34, 0.62), [side, side, top, side, side, side]); m.position.set(px, 0.27, pz); m.rotation.y = ry; grp.add(m); return m;
+    }
+    block(-1.5, -0.6, 0.3, true, '徳'); block(-0.7, 0.9, -0.2, true, '徳'); block(-1.9, 0.9, 0.5, true, '家');
+    block(1.5, 0.5, -0.4, false, '石'); block(0.6, -1.0, 0.25, false, '田'); block(1.8, -0.9, 0.6, false, '石');
+    var t0 = performance.now(); cov = { on: true };
+    function size() { var w = cv.clientWidth || 300, h = cv.clientHeight || 300; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(w, h, false); ca.aspect = w / h; var far = ca.aspect < 1.4 ? 11.5 : 9; ca.position.set(0, far * 0.62, far); ca.lookAt(0, 0, 0); ca.updateProjectionMatrix(); }
+    window.addEventListener('resize', size); size();
+    (function loop() { requestAnimationFrame(loop); if ($('menu').style.display === 'none') return; var t = (performance.now() - t0) / 1000; grp.rotation.y = t * 0.18; grp.position.y = Math.sin(t * 0.8) * 0.04; if (cv.clientWidth !== r.domElement.width / (r.getPixelRatio()) && Math.abs(cv.clientWidth - r.domElement.width / r.getPixelRatio()) > 2) size(); r.render(sc, ca); })();
   }
   function gameMenu() {
     modal('Menú', function (body, done) {

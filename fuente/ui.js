@@ -279,6 +279,17 @@
     return new Promise(function (resolve) {
       var back = el('div', 'mback'), box = el('div', 'mbox' + (opts.wide ? ' wide' : ''));
       var h = el('div', 'mh', title); box.appendChild(h);
+      var mn = el('button', 'mmn', '▁'); mn.title = 'Minimizar para ver el mapa'; h.insertBefore(mn, h.firstChild);
+      var dx = 0, dy = 0, mini = false;
+      function place() { box.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; }
+      mn.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+      mn.addEventListener('click', function (e) { e.stopPropagation(); mini = !mini; back.classList.toggle('min', mini); box.classList.toggle('min', mini); mn.textContent = mini ? '▢' : '▁'; mn.title = mini ? 'Restaurar' : 'Minimizar para ver el mapa'; dx = dy = 0; place(); });
+      h.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return; e.stopPropagation(); var sx = e.clientX, sy = e.clientY, ox = dx, oy = dy; try { h.setPointerCapture(e.pointerId); } catch (x) { }
+        function mv(ev) { var r = box.getBoundingClientRect(), nx = ox + ev.clientX - sx, ny = oy + ev.clientY - sy; var cx = r.left - dx + nx, cy = r.top - dy + ny; if (cx > -r.width + 60 && cx < innerWidth - 60) dx = nx; if (cy > -10 && cy < innerHeight - 40) dy = ny; place(); }
+        function up() { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up); h.removeEventListener('pointercancel', up); }
+        h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+      });
       if (opts.close) { var x = el('button', 'mx', '✕'); x.onclick = function (e) { e.stopPropagation(); done(opts.closeVal); }; box.appendChild(x); }
       var body = el('div', 'mbody'); box.appendChild(body); back.appendChild(box); $('modals').appendChild(back);
       back.addEventListener('pointerdown', function (e) { e.stopPropagation(); }); back.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -927,28 +938,57 @@
   function menu() {
     $('menu').style.display = 'flex'; $('menu').style.backgroundImage = 'linear-gradient(#1b1713d9,#1b1713f7),url(' + A.map + ')'; var m = $('menucard'); m.innerHTML = '';
     try { var old = JSON.parse(localStorage.getItem('seki_save') || 'null'); if (old && old.v === 3) { var a0 = readSaves(); a0.push({ v: 3, id: 'old', seed: old.seed, human: old.human, level: old.level, resp: (old.resp || []).map(function (e) { return e && e.r !== undefined ? e.r : e; }), t: Date.now(), wk: 0, turn: '' , vp: [0, 0] }); writeSaves(a0); } localStorage.removeItem('seki_save'); } catch (e) { }
-    m.appendChild(el('h1', '', 'Sekigahara')); m.appendChild(el('div', 'sub2', 'La unificación de Japón · reglamento 2016'));
-    var saves = readSaves();
+    coverInit();
+    var saves = readSaves(), svBox = el('div', 'svbox');
     if (saves.length) {
-      m.appendChild(el('h4', '', 'Partidas guardadas'));
+      svBox.appendChild(el('h4', '', 'Partidas guardadas'));
       saves.forEach(function (sv) {
         var row = el('div', 'srow'), info = el('div', 'sinfo', '<b>' + (sv.human === 1 ? 'Tokugawa' : 'Ishida') + '</b> vs IA ' + AI.LEVELS[sv.level].name + (sv.wk ? ' · Semana ' + sv.wk + ' · Turno ' + sv.turn : '') + '<br><small>' + (sv.wk ? 'PV ' + sv.vp[0] + ' – ' + sv.vp[1] + ' · ' : '') + ago(sv.t) + ' · ' + sv.resp.length + ' decisiones</small>');
         row.appendChild(info);
         row.appendChild(btn('Continuar', function () { S.fast = true; startGame({ human: sv.human, level: sv.level, seed: sv.seed, saveId: sv.id, replay: sv.resp.map(function (r) { return { r: r }; }) }); S.fast = false; }, 'ok'));
         row.appendChild(btn('🗑', function () { if (confirm('¿Borrar esta partida guardada?')) { deleteSave(sv.id); menu(); } }, 'sec'));
-        m.appendChild(row);
+        svBox.appendChild(row);
       });
     }
-    m.appendChild(el('h4', '', 'Nueva partida'));
+    m.className = 'cozy';
     var side = 1, level = 'medio';
     function seg(name, items, init, cb) { var d = el('div', 'seg'); d.appendChild(el('div', 'sl', name)); var bs = []; items.forEach(function (it) { var b = btn(it.t, function () { bs.forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); cb(it.v); }, 'tog' + (it.v === init ? ' sel' : '')); bs.push(b); d.appendChild(b); }); m.appendChild(d); }
     seg('Tu bando', [{ t: 'Tokugawa (negro)', v: 1 }, { t: 'Ishida (dorado)', v: 0 }], 1, function (v) { side = v; });
     seg('Dificultad de la IA', [{ t: 'Fácil', v: 'facil' }, { t: 'Medio', v: 'medio' }, { t: 'Difícil', v: 'dificil' }], 'medio', function (v) { level = v; });
-    m.appendChild(btn('Empezar partida contra la IA', function () { startGame({ human: side, level: level, seed: (Math.random() * 1e9) | 0 }); }, 'ok big'));
-    m.appendChild(btn('🌐 Jugar online contra otra persona (2 jugadores)', function () { onlineMenu(); }, 'sec big'));
-    m.appendChild(toggleBtn('Confirmar mis acciones', function () { return S.confirmOn; }, setConfirm));
-    m.appendChild(btn('📄 Reglamento y hojas de ayuda (PDF)', function () { openDocs(); }, 'sec'));
-    m.appendChild(el('p', 'sub', 'La IA se entrena por autoaprendizaje (REINFORCE): sus decisiones opcionales salen de una política aprendida y sigue aprendiendo con cada partida tuya. Arrastra para mover el mapa, pellizca o rueda para el zoom, botón derecho para girar. Doble toque en una carta: zoom; doble toque en un lugar del mapa: todas sus unidades.'));
+    var st = btn('▶ Empezar la partida', function () { startGame({ human: side, level: level, seed: (Math.random() * 1e9) | 0 }); }, 'ok big start'); st.id = 'start'; m.appendChild(st);
+    var d1 = el('details', 'fold'); d1.appendChild(el('summary', '', '🛠 Opciones de la partida'));
+    d1.appendChild(toggleBtn('Confirmar mis acciones', function () { return S.confirmOn; }, setConfirm));
+    d1.appendChild(btn('📄 Reglamento y hojas de ayuda (PDF)', function () { openDocs(); }, 'sec'));
+    d1.appendChild(el('p', 'sub', 'La IA se entrena por autoaprendizaje (REINFORCE): sus decisiones opcionales salen de una política aprendida y sigue aprendiendo con cada partida tuya. Arrastra para mover el mapa, pellizca o rueda para el zoom, botón derecho para girar. Doble toque en una carta: zoom; doble toque en un lugar del mapa: todas sus unidades.'));
+    m.appendChild(d1);
+    var d2 = el('details', 'fold'); d2.appendChild(el('summary', '', '🌐 Jugar online')); d2.appendChild(btn('Jugar online contra otra persona (2 jugadores)', function () { onlineMenu(); }, 'sec big')); m.appendChild(d2);
+    if (saves.length) m.appendChild(svBox);
+  }
+  /* ---- carátula: tablero con bloques Tokugawa (negro) e Ishida (dorado) girando, con las imágenes del propio juego ---- */
+  var cov = null;
+  function coverInit() {
+    var menuEl = $('menu'); if (cov) { cov.on = true; return; }
+    var cv = document.createElement('canvas'); cv.id = 'cover'; menuEl.insertBefore(cv, menuEl.firstChild);
+    var sh = el('div', 'cv-shade'); menuEl.insertBefore(sh, cv.nextSibling);
+    var tt = el('div', 'cv-title', '<div class="cv-eye">GMT · reglamento 2016</div><h1>SEKI<span>GAHARA</span></h1><div class="cv-sub">☕ La unificación de Japón · 1600</div>'); menuEl.insertBefore(tt, sh.nextSibling);
+    var r = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true }); r.setClearColor(0, 0);
+    var sc = new THREE.Scene(), ca = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+    sc.add(new THREE.HemisphereLight(0xffe7c2, 0x3a2a1a, 0.95)); var dl = new THREE.DirectionalLight(0xffb55e, 0.9); dl.position.set(4, 7, 3); sc.add(dl); var bl = new THREE.DirectionalLight(0x7fa3ff, 0.35); bl.position.set(-5, 3, -4); sc.add(bl);
+    var grp = new THREE.Group(); sc.add(grp);
+    var mapT = new THREE.TextureLoader().load(A.map);
+    var disc = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.3, 0.18, 64), [new THREE.MeshLambertMaterial({ color: 0x6b5320 }), new THREE.MeshLambertMaterial({ map: mapT }), new THREE.MeshLambertMaterial({ color: 0x6b5320 })]); grp.add(disc);
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.07, 12, 80), new THREE.MeshLambertMaterial({ color: 0xe3c447 })); rim.rotation.x = Math.PI / 2; rim.position.y = 0.09; grp.add(rim);
+    function kan(ch, bg, fg) { var c = document.createElement('canvas'); c.width = c.height = 128; var x = c.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, 128, 128); x.fillStyle = fg; x.font = 'bold 84px serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ch, 64, 70); return new THREE.CanvasTexture(c); }
+    function block(px, pz, ry, dark, ch) {
+      var col = dark ? 0x1d1a17 : 0xc9a22c, side = new THREE.MeshLambertMaterial({ color: col }), top = new THREE.MeshLambertMaterial({ map: dark ? kan(ch, '#1d1a17', '#e3c447') : kan(ch, '#c9a22c', '#241d12') });
+      var m = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.34, 0.62), [side, side, top, side, side, side]); m.position.set(px, 0.27, pz); m.rotation.y = ry; grp.add(m); return m;
+    }
+    block(-1.5, -0.6, 0.3, true, '徳'); block(-0.7, 0.9, -0.2, true, '徳'); block(-1.9, 0.9, 0.5, true, '家');
+    block(1.5, 0.5, -0.4, false, '石'); block(0.6, -1.0, 0.25, false, '田'); block(1.8, -0.9, 0.6, false, '石');
+    var t0 = performance.now(); cov = { on: true };
+    function size() { var w = cv.clientWidth || 300, h = cv.clientHeight || 300; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(w, h, false); ca.aspect = w / h; var far = ca.aspect < 1.4 ? 11.5 : 9; ca.position.set(0, far * 0.62, far); ca.lookAt(0, 0, 0); ca.updateProjectionMatrix(); }
+    window.addEventListener('resize', size); size();
+    (function loop() { requestAnimationFrame(loop); if ($('menu').style.display === 'none') return; var t = (performance.now() - t0) / 1000; grp.rotation.y = t * 0.18; grp.position.y = Math.sin(t * 0.8) * 0.04; if (cv.clientWidth !== r.domElement.width / (r.getPixelRatio()) && Math.abs(cv.clientWidth - r.domElement.width / r.getPixelRatio()) > 2) size(); r.render(sc, ca); })();
   }
   function gameMenu() {
     modal('Menú', function (body, done) {

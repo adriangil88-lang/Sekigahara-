@@ -5,7 +5,7 @@ subprocess.check_call(['python3','pack_html.py','app'])
 os.makedirs(out,exist_ok=True)
 VER='sekigahara-v6-'+time.strftime('%Y%m%d%H%M%S')
 h=open('sekigahara_app.html').read()
-h=h.replace('<head>','<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b1713"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png">',1)
+h=h.replace('<head>','<head><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#241a14"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon-192.png">',1)
 open(out+'/index.html','w').write(h)
 json.dump({"name":"Sekigahara · La unificación de Japón","short_name":"Sekigahara","lang":"es","start_url":"./index.html","scope":"./","display":"fullscreen","orientation":"any","background_color":"#1b1713","theme_color":"#1b1713","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]},open(out+'/manifest.json','w'),ensure_ascii=False,indent=1)
 sw="""const VER='%s';
