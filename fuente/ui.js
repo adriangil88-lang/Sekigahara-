@@ -986,7 +986,7 @@
     block(-1.5, -0.6, 0.3, true, '徳'); block(-0.7, 0.9, -0.2, true, '徳'); block(-1.9, 0.9, 0.5, true, '家');
     block(1.5, 0.5, -0.4, false, '石'); block(0.6, -1.0, 0.25, false, '田'); block(1.8, -0.9, 0.6, false, '石');
     var t0 = performance.now(); cov = { on: true };
-    function size() { var w = cv.clientWidth || 300, h = cv.clientHeight || 300; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(w, h, false); ca.aspect = w / h; var far = ca.aspect < 1.4 ? 11.5 : 9; ca.position.set(0, far * 0.62, far); ca.lookAt(0, 0, 0); ca.updateProjectionMatrix(); }
+    function size() { var w = cv.clientWidth || 300, h = cv.clientHeight || 300; r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(w, h, false); ca.aspect = w / h; var far = Math.max(7.4, 4.1 / (0.344 * Math.min(ca.aspect, 1.7))); ca.position.set(0, far * 0.62, far); ca.lookAt(0, 0, 0); ca.updateProjectionMatrix(); }
     window.addEventListener('resize', size); size();
     (function loop() { requestAnimationFrame(loop); if ($('menu').style.display === 'none') return; var t = (performance.now() - t0) / 1000; grp.rotation.y = t * 0.18; grp.position.y = Math.sin(t * 0.8) * 0.04; if (cv.clientWidth !== r.domElement.width / (r.getPixelRatio()) && Math.abs(cv.clientWidth - r.domElement.width / r.getPixelRatio()) > 2) size(); r.render(sc, ca); })();
   }
