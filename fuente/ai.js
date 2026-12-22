@@ -153,6 +153,18 @@
               if (!g.validateMove(s, p3)) out.push(mkMove(g, s, src, sub, p3, path));
             });
           }
+          // bifurcar tras el primer tramo: parte del grupo sigue por otro camino (7.3.1; decisión aprendida, no siempre)
+          if (sub.length > 1) {
+            var bls2 = sub.map(function (i) { return g.blocks[i]; }).sort(function (a, b) { return a.mon - b.mon || a.id - b.id; });
+            var alts = ADJ[path[0]].filter(function (nx) { return nx !== src && path.indexOf(nx) < 0; });
+            [[bls2[0].id], bls2.slice(0, Math.floor(bls2.length / 2)).map(function (b) { return b.id; })].forEach(function (ids, ix) {
+              if (ix === 1 && ids.length < 2) return;
+              alts.slice(0, 3).forEach(function (nx) {
+                var p4 = { src: src, blocks: sub, path: path, force: null, drops: [], forks: [{ at: 0, ids: ids, path: [nx] }] };
+                if (!g.validateMove(s, p4)) out.push(mkMove(g, s, src, sub, p4, path));
+              });
+            });
+          }
         });
       });
       if (out.length > 80) { out = out.sort(function () { return g.arand() - .5; }).slice(0, 80); }
@@ -263,7 +275,7 @@
     f[17] = g.hasUnits(dest, O(s)) ? 1 : 0;
     var rem = g.blocksAt(src, s).length - sub.length; f[18] = (rem > 0 ? 1 : 0); f[19] = bl.some(function (b) { return b.kind === 'leader'; }) ? 1 : 0;
     f[20] = path.reduce(function (a, p) { return a + (LOCS[p].res && g.cube[p] !== s ? 1 : 0); }, 0) / 2;
-    f[21] = g.hasUnits(src, O(s)) ? 1 : 0; f[22] = 0;
+    f[21] = g.hasUnits(src, O(s)) ? 1 : 0; f[22] = plan.forks && plan.forks.length ? 1 : 0;
     f[23] = (g.blocksAt(dest, s).length + bl.length) / Math.max(1, threat(g, s, dest) + 1) / 3;
     var dr = plan.drops && plan.drops.length ? plan.drops[0].ids.length : 0;
     f[24] = dr ? 1 : 0; f[25] = dr / 8;
@@ -271,7 +283,7 @@
     var en = strengthV(g.blocksAt(dest, O(s))); f[28] = f[17] ? Math.max(-2, Math.min(2, (strength(bl) - en) / 10)) : 0; // sacrificio / ataque desventajoso
     f[29] = nearest(dest, CASTLES.filter(function (c) { return g.holder[c] === O(s); })) / 6; // posicionamiento hacia castillos rivales
     f[30] = (threat(g, s, dest) - support(g, s, dest)) / 8; f[31] = g.hand[s].length / 8;
-    return { a: { blocks: sub, path: path, force: plan.force || undefined, drops: plan.drops && plan.drops.length ? plan.drops : undefined }, f: f };
+    return { a: { blocks: sub, path: path, force: plan.force || undefined, drops: plan.drops && plan.drops.length ? plan.drops : undefined, forks: plan.forks && plan.forks.length ? plan.forks : undefined }, f: f };
   }
 
   /* ---- decisiones en serie (selección de cartas / bloques) ---- */

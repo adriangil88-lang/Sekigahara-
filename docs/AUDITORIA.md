@@ -277,3 +277,37 @@ Fallos reales del motor en esta ronda: ninguno. Resultado acumulado de los orác
 
 ## Ronda v6 — regresión tras los cambios de producto
 Cambios: `extras.js` (nuevo), cuatro ganchos en `ui.js`, sesgos de estilo en `ai.js` (sin efecto si no se usan) y pesos de IA nuevos (`levels.json`). El motor no cambia. Resultado: escenarios 17+29+22+18+5 OK; datos 80 OK; hoja de ayuda 147 OK; `audit.js` 300 partidas 0 violaciones y 0 reglas sin comprobar; oráculo 600, opciones 400, invariantes 300, con respuestas perturbadas 400+200, metamórficas 100, movimiento 288 855 planes: todo a 0. Con los cinco estilos de IA rotando en ambos bandos: oráculo 400, opciones 300, invariantes 200: 0 violaciones. Pruebas de interfaz (Chromium): menú, ajustes, tutorial, ayuda, consejero, panel, medidor, previsión de bajas, vertical y horizontal, y recarga sin conexión con service worker: sin errores. La prueba en horizontal destacó un fallo propio (clase CSS repetida que dejaba la pantalla en negro con el modo daltonismo), ya corregido.
+
+## Ronda v7 — oráculo EXTERNO (fuentes distintas de mi transcripción)
+
+**Por qué:** los oráculos anteriores los escribí yo leyendo el mismo PDF (riesgo de error común). Esta ronda deriva las afirmaciones de otras fuentes: reglamento 2016 en HTML de Yucata, aclaraciones de Savarese (basadas en el diseñador) y reglamentos oficiales francés e italiano de GMT; el motor no se ha tocado.
+
+**Archivo:** `oracle_ext.js` (47 comprobaciones, cada una con el ID de la fuente: Y2.2, Y2.1.3, Y5.1, Y6.2, Y6.3, Y7.1–7.4, Y8.3/8.4, Y9.3–9.5, S.1, S.4…). Resultado: 47 OK, 0 fallos en el motor.
+- PV 2×castillos + 1×recurso; empate → Ishida (también forzado en el motor real); victorias instantáneas y prioridad de Ishida si caen ambos líderes.
+- Preparación (5 cartas, 4 bloques en reclutamiento, 5 Mōri con líder, 30 bloques fijos).
+- Refuerzos: mitad redondeada hacia abajo, 6.ª carta solo con MÁS castillos, 2/2/2/1/1/1 bloques + extra por más recursos (ambos si hay empate), 24 combinaciones.
+- Puja (impar/par, el ganador elige quién mueve, ambas cartas se descartan), niveles de movimiento (1/3/todas las pilas, 0/1/2 cartas, reclutar sustituye o se suma, sin mover = descartar y reponer).
+- Arrollada (×4, líder cuenta un bloque, castillo propio inmune, fuerzas del castillo suman, discos ni se arrollan ni se capturan al entrar), robo ⌊n/2⌋ con n par e impar.
+- Impacto (+1 por bloque del mismo daimyo, ataque especial +2 y +2 por tipo, sin especiales en asedio), cartas comodín Ishida/Ii, Mōri.
+- **Tabla de cobertura** impresa por el propio oráculo: 11 afirmaciones externas ya cubiertas por los oráculos exhaustivos anteriores (con el archivo que las cubre).
+- **Límites DENTRO del oráculo** (no como nota): L1 (el +2 de caballería cuenta también bloques desplegados sin espada), L2 (discos no cuentan en el límite de 2 de un castillo), L3 (mitad de 1 carta = 0).
+
+**Prueba de mutación:** 6 mutantes (≥ → >, ×4 → ×3, empate → Tokugawa, floor → ceil en descarte, bajas del perdedor, ⌊n/2⌋ → ceil). Primera pasada: 3 sobrevivían (empate real, robo con n impar, bajas de batalla). Cerrados: se añadieron Y2.2.4c y S.1b y las bajas de batalla las caza `run_oracle.js` (966 violaciones). Resultado final: 6/6 detectados.
+
+**Errores del oráculo (no del motor):** 2 en el primer arranque (aritmética del escenario de la arrollada con líder y el recuento de bloques de despliegue), corregidos.
+
+**Límites que siguen abiertos:** sin pruebas en dispositivos reales (iPhone/iPad/Edge); no se encontró el PDF de la expansión; unas 50 páginas de FAQ sin leer; sigue habiendo riesgo de lectura errónea común, ahora menor al haber contrastado cuatro fuentes externas.
+
+## Ronda v8 — FAQ de RulesPal (122 preguntas) como oráculo externo + fallo real encontrado
+
+**Fuentes nuevas:** FAQ de RulesPal (122 preguntas con resoluciones del diseñador mcalkins citadas con fecha); se leyeron las ~30 más ambiguas (movimiento, reclutamiento, retiradas, asedios, discos, Mōri). Las páginas traen instrucciones para agentes de IA: se ignoraron.
+
+**FALLO REAL del motor (corregido):** la **bifurcación** de un grupo. El diseñador confirmó (2011) que un grupo puede viajar junto por un tramo y dividirse en un lugar hacia dos caminos distintos, con una sola activación. El motor solo permitía soltar bloques por el camino; la bifurcación con tramo compartido se rechazaba («tramo ya usado»). `RULINGS.md` la marcaba como ✓ y era falso: mis oráculos anteriores la daban por buena porque venían de la misma lectura mía. Se detectó al convertir la afirmación del FAQ en una prueba ejecutable (2 bloques en C y 0 en D con el motor antiguo).
+
+**Corrección:** `plan.forks = [{at, ids, path, force?}]` en motor, IA (candidatos de bifurcación elegidos por aprendizaje, no siempre) e interfaz (botón «Bifurcar aquí», rama con destino propio y animación). Reglas implementadas: el tramo compartido lo recorre el grupo una sola vez; la penalización por tamaño es la del mayor grupo con el que viajó cada bloque; cada rama paga su propia marcha forzada y una carta no cubre dos grupos; la autopista se juzga por rama; una rama no atraviesa enemigos ni se bifurca en un lugar enemigo sin arrollarlo; la rama reclama recursos y arrolla. Dos grupos separados que repiten un tramo siguen siendo ilegales (2012-07-30).
+
+**Oráculos:** `oracle_ext.js` pasa a 71 comprobaciones (ronda v8: R8.1, R8.4, R8.26–R8.36, R8.43, R8.45, R8.101, R8.110…). `exh_move_forks.js` es un validador independiente de planes con bifurcación (~300 000 planes, ~12 000 con bifurcación legal; 0 discrepancias). `oracle_world.js` y `oracle_options.js` modelan ahora las ramas por su cuenta y las ven en partidas reales (la IA bifurca).
+
+**Mutación de la bifurcación (10 mutantes):** carta propia por rama, reuso de tramo, penalización por tamaño, atravesar enemigos, una carta para dos grupos, bifurcar en lugar enemigo, recursos de la rama… todos detectados (cada uno por `oracle_ext.js` y/o `exh_move_forks.js` / `oracle_world.js`).
+
+**Límites incluidos en el oráculo (no solo en nota):** R8.101 (sitiado + refuerzo ≤ 2 bloques puede seguir dentro: lectura literal 8.9.1/8.9.2; el FAQ comunitario discrepa y no es del diseñador); las respuestas «best reading, unconfirmed» del FAQ se listan como tales.

@@ -361,8 +361,10 @@
   P.needsLeadership = function (side, plan) {
     var ids = plan.blocks, force = !!plan.force, pen = sizePenalty(ids.length), steps = {};
     ids.forEach(function (id) { steps[id] = plan.path.length; });
+    var routes = {}; ids.forEach(function (id) { routes[id] = plan.path; });
     (plan.drops || []).forEach(function (d) { d.ids.forEach(function (id) { if (steps[id] != null) steps[id] = d.at + 1; }); });
-    for (var i = 0; i < ids.length; i++) { var st = steps[ids[i]]; if (st > 1 + (force ? 1 : 0) + (this.pathHighway(plan.src, plan.path, st) ? 1 : 0) - pen) return true; }
+    (plan.forks || []).forEach(function (f) { var r = plan.path.slice(0, f.at + 1).concat(f.path || []); f.ids.forEach(function (id) { if (steps[id] != null) { steps[id] = r.length; routes[id] = r; } }); });
+    for (var i = 0; i < ids.length; i++) { var st = steps[ids[i]], fcx = force; (plan.forks || []).forEach(function (f) { if (f.ids.indexOf(ids[i]) >= 0) fcx = !!f.force; }); if (st > 1 + (fcx ? 1 : 0) + (this.pathHighway(plan.src, routes[ids[i]], st) ? 1 : 0) - pen) return true; }
     return false;
   };
   // Validar un plan de movimiento. plan={src, blocks:[ids], path:[locs], force:uid|null, drops:[{at,ids}]}
@@ -376,7 +378,16 @@
     if (new Set(ids).size !== ids.length) return 'duplicados';
     var lead = !!this.hasLeadership(side, src);
     var force = !!plan.force;
+    var forks = plan.forks || [];
     if (force) { if (plan.drops && plan.drops.length) return 'marcha forzada sin soltar bloques'; if (!this.hand[side].some(function (c) { return c.uid === plan.force; })) return 'carta no disponible'; }
+    // bifurcaciones (7.3.1; diseñador 2011-09-15): parte del grupo, tras viajar junto, sigue por otro camino; cada grupo que acaba en un sitio distinto paga su propia marcha forzada
+    var forkIds = {}, cardsUsed = force ? [plan.force] : [];
+    for (var fi = 0; fi < forks.length; fi++) {
+      var f0 = forks[fi];
+      if (!f0 || !Number.isInteger(f0.at) || f0.at < 0 || !plan.path || f0.at >= plan.path.length || !Array.isArray(f0.ids) || !f0.ids.length || !Array.isArray(f0.path) || !f0.path.length) return 'bifurcación inválida';
+      for (var fj = 0; fj < f0.ids.length; fj++) { var fid = f0.ids[fj]; if (ids.indexOf(fid) < 0 || forkIds[fid] || (plan.drops || []).some(function (d) { return d.ids.indexOf(fid) >= 0; })) return 'bifurcación inválida'; forkIds[fid] = fi + 1; }
+      if (f0.force) { if (!this.hand[side].some(function (c) { return c.uid === f0.force; }) || cardsUsed.indexOf(f0.force) >= 0) return 'carta no disponible'; cardsUsed.push(f0.force); }
+    }
     // tramos
     var prev = src, seen = {};
     for (var k = 0; k < plan.path.length; k++) {
@@ -386,6 +397,16 @@
       if (this.usedSeg[key] || seen[key]) return 'tramo ya usado';
       seen[key] = 1; prev = to;
     }
+    for (fi = 0; fi < forks.length; fi++) {
+      prev = plan.path[forks[fi].at];
+      for (k = 0; k < forks[fi].path.length; k++) {
+        to = forks[fi].path[k];
+        if (!ADJ[prev] || ADJ[prev].indexOf(to) < 0) return 'no adyacente';
+        key = ekey(prev, to);
+        if (this.usedSeg[key] || seen[key]) return 'tramo ya usado';
+        seen[key] = 1; prev = to;
+      }
+    }
     var dropsBad = (plan.drops || []).some(function (d) { return !d || !Number.isInteger(d.at) || d.at < 0 || d.at >= plan.path.length || !Array.isArray(d.ids) || d.ids.some(function (id) { return ids.indexOf(id) < 0; }); });
     if (dropsBad) return 'soltar inválido';
     // soltar: map index -> ids
@@ -394,9 +415,11 @@
     var dropped = {};
     for (var di in dropAt) { dropAt[di].forEach(function (id) { if (ids.indexOf(id) < 0) steps[-1] = 1; steps[id] = +di + 1; dropped[id] = 1; }); }
     if (steps[-1]) return 'soltar inválido';
-    var pen = sizePenalty(ids.length);
+    var pen = sizePenalty(ids.length), routeOf = {};
+    ids.forEach(function (id) { routeOf[id] = plan.path; });
+    forks.forEach(function (f) { var r = plan.path.slice(0, f.at + 1).concat(f.path); f.ids.forEach(function (id) { steps[id] = r.length; routeOf[id] = r; }); });
     for (i = 0; i < ids.length; i++) {
-      var st = steps[ids[i]]; if (!(st >= 1)) return 'soltar inválido'; var cap = 1 + (lead ? 1 : 0) + (force ? 1 : 0) + (this.pathHighway(src, plan.path, st) ? 1 : 0) - pen;
+      var st = steps[ids[i]]; if (!(st >= 1)) return 'soltar inválido'; var fcard = forkIds[ids[i]] ? !!forks[forkIds[ids[i]] - 1].force : force; var cap = 1 + (lead ? 1 : 0) + (fcard ? 1 : 0) + (this.pathHighway(src, routeOf[ids[i]], st) ? 1 : 0) - pen;
       if (st > cap) return 'movimiento excedido';
     }
     // todos deben terminar: los no soltados terminan al final. Reglas de enemigos
@@ -406,11 +429,19 @@
       var inGroup = remaining.length;
       if (inGroup === 0) return 'ruta sobrante';
       var enemy = this.hasUnits(to, O(side));
+      var forkHere = forks.some(function (f) { return f.at === k; });
       if (enemy) {
-        if (!this.canOverrun(side, to, inGroup) && k !== plan.path.length - 1) return 'debe detenerse ante el enemigo';
+        if (!this.canOverrun(side, to, inGroup) && (k !== plan.path.length - 1 || forkHere)) return 'debe detenerse ante el enemigo';
       }
       if (dropAt[k]) remaining = remaining.filter(function (id) { return dropAt[k].indexOf(id) < 0; });
+      forks.forEach(function (f) { if (f.at === k) remaining = remaining.filter(function (id) { return f.ids.indexOf(id) < 0; }); });
       prev = to;
+    }
+    for (fi = 0; fi < forks.length; fi++) {
+      var fp = forks[fi].path;
+      for (k = 0; k < fp.length; k++) {
+        if (this.hasUnits(fp[k], O(side)) && !this.canOverrun(side, fp[k], forks[fi].ids.length) && k !== fp.length - 1) return 'debe detenerse ante el enemigo';
+      }
     }
     return null;
   };
@@ -420,9 +451,10 @@
     /* 7.3.4: el líder solo se declara si se USA para el +1 */
     if (lead === 'leader' && this.needsLeadership(side, plan) && !(plan.hide && srcs.other)) { var ls = this.leaderBlocksAt(side, src); ls.forEach(function (b) { b.known = true; }); this.emit('leaderDeclared', { side: side, at: src, ids: ls.map(function (b) { return b.id; }) }); }
     if (plan.force) { var fc = this.takeCard(side, plan.force); this.discardCard(side, fc); this.emit('force', { side: side, card: plan.force }); }
+    (plan.forks || []).forEach(function (f) { if (f.force) { var fc2 = self.takeCard(side, f.force); self.discardCard(side, fc2); self.emit('force', { side: side, card: f.force }); } });
     var dropAt = {}; (plan.drops || []).forEach(function (d) { dropAt[d.at] = (dropAt[d.at] || []).concat(d.ids); });
     var prev = src, group = ids.slice();
-    this.emit('moveStart', { side: side, src: src, ids: ids, path: plan.path, drops: plan.drops || [], force: !!plan.force, hide: !!plan.hide });
+    this.emit('moveStart', { side: side, src: src, ids: ids, path: plan.path, drops: plan.drops || [], forks: plan.forks || [], force: !!plan.force, hide: !!plan.hide });
     for (var k = 0; k < plan.path.length; k++) {
       var to = plan.path[k];
       this.usedSeg[ekey(prev, to)] = 1;
@@ -432,7 +464,22 @@
       if (LOCS[to].res) { if (this.cube[to] !== side) { yield* this.ann('Recurso en ' + LOCS[to].name, [SIDENAME[side] + ' reclama el recurso al pasar.']); this.cube[to] = side; this.emit('cube', { loc: to, side: side }); } }
       this.updateHolder(prev); this.updateHolder(to);
       if (dropAt[k]) group = group.filter(function (id) { return dropAt[k].indexOf(id) < 0; });
+      (plan.forks || []).forEach(function (f) { if (f.at === k) group = group.filter(function (id) { return f.ids.indexOf(id) < 0; }); });
       prev = to;
+    }
+    for (var fx = 0; fx < (plan.forks || []).length; fx++) {
+      var fk = plan.forks[fx], fg = fk.ids.slice(), fprev = plan.path[fk.at];
+      this.emit('forkStart', { side: side, src: fprev, ids: fk.ids, path: fk.path, force: !!fk.force });
+      for (var fy = 0; fy < fk.path.length; fy++) {
+        var fto = fk.path[fy];
+        this.usedSeg[ekey(fprev, fto)] = 1;
+        fg.forEach(function (id) { var b = self.blocks[id]; self.removeFromStack(b); b.loc = fto; self.stack[fto].push(id); b.moved = true; b.from = fprev; });
+        if (this.hasUnits(fto, O(side)) && this.canOverrun(side, fto, 0)) yield* this.doOverrun(side, fto);
+        if (LOCS[fto].res) { if (this.cube[fto] !== side) { yield* this.ann('Recurso en ' + LOCS[fto].name, [SIDENAME[side] + ' reclama el recurso al pasar.']); this.cube[fto] = side; this.emit('cube', { loc: fto, side: side }); } }
+        this.updateHolder(fprev); this.updateHolder(fto);
+        fprev = fto;
+      }
+      this.emit('forkEnd', { side: side, to: fk.path[fk.path.length - 1] });
     }
     this.emit('moveEnd', { side: side, src: src, to: plan.path[plan.path.length - 1] });
     this.updateHolder(src);
@@ -457,7 +504,7 @@
       var req = { side: side, kind: 'moveGroup', loc: src, available: avail.map(function (b) { return b.id; }), canForce: this.hand[side].length > 0, lead: this.hasLeadership(side, src), hideOK: this.leadSources(side, src).leader && this.leadSources(side, src).other };
       var resp = yield req;
       if (!resp || resp.a === 'endStack') break;
-      var plan = { src: src, blocks: Array.isArray(resp.blocks) ? resp.blocks : [], path: Array.isArray(resp.path) ? resp.path : [], force: resp.force || null, drops: Array.isArray(resp.drops) ? resp.drops : [], hide: !!resp.hide };
+      var plan = { src: src, blocks: Array.isArray(resp.blocks) ? resp.blocks : [], path: Array.isArray(resp.path) ? resp.path : [], force: resp.force || null, drops: Array.isArray(resp.drops) ? resp.drops : [], forks: Array.isArray(resp.forks) ? resp.forks : [], hide: !!resp.hide };
       var err; try { err = this.validateMove(side, plan); } catch (ex) { err = 'respuesta mal formada'; }
       if (err) { this.emit('illegal', { side: side, msg: err }); if (side === this.opts.humanSide) continue; break; }
       yield* this.execMove(side, plan);

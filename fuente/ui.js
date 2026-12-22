@@ -479,17 +479,19 @@
     focusOn(src);
     var sel = await pickPieces(req.available, { title: 'Mover desde ' + LOCS[src].name, sub: 'Elige los bloques del grupo', min: 1, max: req.available.length, multi: true, all: true, cancel: 'Terminar con este grupo', force: true });
     if (!sel) return { a: 'endStack' };
-    var path = [], drops = [], force = null, remaining = sel.slice(), hide = false;
+    var path = [], drops = [], forks = [], force = null, remaining = sel.slice(), hide = false;
+    function segUsedByPlan(a, b) { var k = ekey(a, b), p = src, hit = false; path.forEach(function (x) { if (ekey(p, x) === k) hit = true; p = x; }); forks.forEach(function (f) { var q = path[f.at]; f.path.forEach(function (x) { if (ekey(q, x) === k) hit = true; q = x; }); }); return hit; }
     for (;;) {
       var last = path.length ? path[path.length - 1] : src;
-      var plan = { src: src, blocks: sel, path: path, force: force, drops: drops };
+      var plan = { src: src, blocks: sel, path: path, force: force, drops: drops, forks: forks };
       var err = path.length ? g.validateMove(s, plan) : 'Elige el destino';
-      var nb = ADJ[last].filter(function (a) { return !g.usedSeg[ekey(last, a)] && path.indexOf(a) < 0 && a !== src; });
+      var nb = ADJ[last].filter(function (a) { return !g.usedSeg[ekey(last, a)] && !segUsedByPlan(last, a) && path.indexOf(a) < 0 && a !== src; });
       var res = await new Promise(function (resolve) {
         var bs = [];
         if (path.length && !err) bs.push(btn('✔ Mover', function () { fin({ ok: 1 }); }, 'ok'));
         if (path.length) bs.push(btn('Quitar último tramo', function () { fin({ undo: 1 }); }, 'sec'));
         if (path.length && remaining.length > 1 && !force) bs.push(btn('Dejar bloques aquí', function () { fin({ drop: 1 }); }, 'sec'));
+        if (path.length && remaining.length > 1 && !force) bs.push(btn('Bifurcar aquí (parte sigue por otro camino)', function () { fin({ fork: 1 }); }, 'sec'));
         if (!force && g.hand[s].length) bs.push(btn('Marcha forzada (+1, 1 carta)', function () { fin({ force: 1 }); }, 'sec'));
         else if (force) bs.push(btn('Cancelar marcha forzada', function () { fin({ unforce: 1 }); }, 'sec'));
         if (req.hideOK) bs.push(btn(hide ? 'Liderazgo: castillo/capital (líder oculto) ✔' : 'Liderazgo: usar el líder (se revela solo si hace falta)', function () { fin({ hideT: 1 }); }, 'sec'));
@@ -501,7 +503,7 @@
         S.pendingTap = function (id) { if (nb.indexOf(id) >= 0) fin({ step: id }); else showLocInfo(id); };
       });
       if (res.step) { path.push(res.step); }
-      else if (res.undo) { path.pop(); drops = drops.filter(function (d) { return d.at < path.length; }); remaining = sel.filter(function (id) { return !drops.some(function (d) { return d.ids.indexOf(id) >= 0; }); }); }
+      else if (res.undo) { path.pop(); drops = drops.filter(function (d) { return d.at < path.length; }); forks = forks.filter(function (f) { return f.at < path.length; }); remaining = sel.filter(function (id) { return !drops.some(function (d) { return d.ids.indexOf(id) >= 0; }) && !forks.some(function (f) { return f.ids.indexOf(id) >= 0; }); }); }
       else if (res.hideT) hide = !hide;
       else if (res.cancel) return { a: 'redo' };
       else if (res.force) {
@@ -510,8 +512,30 @@
       else if (res.drop) {
         var dl = await pickPieces(remaining, { title: 'Bloques que se quedan en ' + LOCS[last].name, min: 1, max: remaining.length - 1, multi: true, cancel: 'Cancelar' });
         if (dl) { drops.push({ at: path.length - 1, ids: dl }); remaining = remaining.filter(function (id) { return dl.indexOf(id) < 0; }); }
+      } else if (res.fork) {
+        var fl = await pickPieces(remaining, { title: 'Bloques que siguen por otro camino desde ' + LOCS[last].name, min: 1, max: remaining.length - 1, multi: true, cancel: 'Cancelar' });
+        if (fl) {
+          var fat = path.length - 1, fpath = [], fdone = false;
+          while (!fdone) {
+            var fcur = fpath.length ? fpath[fpath.length - 1] : path[fat];
+            var fplan = { src: src, blocks: sel, path: path, force: force, drops: drops, forks: forks.concat([{ at: fat, ids: fl, path: fpath }]) };
+            var ferr = fpath.length ? g.validateMove(s, fplan) : 'Elige el destino de la rama';
+            var nb2 = ADJ[fcur].filter(function (a) { return !g.usedSeg[ekey(fcur, a)] && !segUsedByPlan(fcur, a) && a !== src && fpath.indexOf(a) < 0 && !(fpath.length === 0 && a === path[fat]); });
+            var fr = await new Promise(function (resolve) {
+              var fb = [];
+              if (fpath.length && !ferr) fb.push(btn('✔ Rama lista', function () { fin2({ ok: 1 }); }, 'ok'));
+              if (fpath.length) fb.push(btn('Quitar último tramo', function () { fin2({ undo: 1 }); }, 'sec'));
+              fb.push(btn('Cancelar rama', function () { fin2({ cancel: 1 }); }, 'sec'));
+              function fin2(v) { S.pendingTap = null; setTargets(null); setPath(null); bar(null); resolve(v); }
+              setTargets(nb2); setPath(src, path.slice(0, fat + 1).concat(fpath));
+              bar('<b>Rama de ' + fl.length + ' bloque(s)</b> desde ' + LOCS[path[fat]].name + ' · tramos: ' + fpath.length + (fpath.length && ferr ? '<br><span class="err">' + ferr + '</span>' : '') + '<br>Toca el destino de la rama', fb);
+              S.pendingTap = function (id) { if (nb2.indexOf(id) >= 0) fin2({ step: id }); else showLocInfo(id); };
+            });
+            if (fr.step) fpath.push(fr.step); else if (fr.undo) fpath.pop(); else if (fr.cancel) fdone = true; else if (fr.ok) { forks.push({ at: fat, ids: fl, path: fpath }); remaining = remaining.filter(function (id) { return fl.indexOf(id) < 0; }); fdone = true; }
+          }
+        }
       } else if (res.ok) {
-        S.lastGroup = true; return { blocks: sel, path: path, force: force, drops: drops, hide: hide && req.hideOK ? true : undefined };
+        S.lastGroup = true; return { blocks: sel, path: path, force: force, drops: drops, forks: forks.length ? forks : undefined, hide: hide && req.hideOK ? true : undefined };
       }
     }
   }
@@ -695,7 +719,9 @@
       (e.ids || []).forEach(function (id, i) {
         var m = S.pieces[id]; if (!m) return; var upto = path.length - 1;
         drops.forEach(function (d) { if (d.ids.indexOf(id) >= 0) upto = Math.min(upto, d.at); });
-        m.userData.way = path.slice(0, upto + 1).map(function (loc) { var l = LOCS[loc]; return new THREE.Vector3(wx(l.x) + (i % 3 - 1) * 0.25, BH / 2 + 0.5, wz(l.y) + Math.floor(i / 3) * 0.25); });
+        var route = path.slice(0, upto + 1);
+        (e.forks || []).forEach(function (f) { if (f.ids.indexOf(id) >= 0) route = path.slice(0, f.at + 1).concat(f.path); });
+        m.userData.way = route.map(function (loc) { var l = LOCS[loc]; return new THREE.Vector3(wx(l.x) + (i % 3 - 1) * 0.25, BH / 2 + 0.5, wz(l.y) + Math.floor(i / 3) * 0.25); });
         m.userData.delay = performance.now() + i * 90;
       });
     });
@@ -708,7 +734,7 @@
     var g = S.g, L = function (id) { return LOCS[id] ? LOCS[id].name : String(id); }, cn = function (u) { return g.cards[u] ? cardName(g.cards[u]) : 'carta'; };
     try {
       switch (req.kind) {
-        case 'moveGroup': var t = 'Mover <b>' + r.blocks.map(bn).join(', ') + '</b> desde <b>' + L(req.loc) + '</b> por ' + r.path.map(L).join(' → '); if (r.force) t += '<br>Marcha forzada: pagas ' + cn(r.force); (r.drops || []).forEach(function (d) { t += '<br>Se quedan en ' + L(r.path[d.at]) + ': ' + d.ids.map(bn).join(', '); }); return t;
+        case 'moveGroup': var t = 'Mover <b>' + r.blocks.map(bn).join(', ') + '</b> desde <b>' + L(req.loc) + '</b> por ' + r.path.map(L).join(' → '); if (r.force) t += '<br>Marcha forzada: pagas ' + cn(r.force); (r.forks || []).forEach(function (f) { t += '<br>Bifurcan en ' + L(r.path[f.at]) + ' hacia ' + f.path.map(L).join(' → ') + ': ' + f.ids.map(bn).join(', '); }); (r.drops || []).forEach(function (d) { t += '<br>Se quedan en ' + L(r.path[d.at]) + ': ' + d.ids.map(bn).join(', '); }); return t;
         case 'muster': return r ? 'Reclutar' + (r.loc ? ' en <b>' + L(r.loc) + '</b>' : '') + (r.block != null ? ': ' + bn(r.block) : '') + (r.blocks ? ': ' + r.blocks.map(bn).join(', ') : '') : 'No reclutar';
         case 'combatPick': return 'Declarar combate en <b>' + L(r) + '</b>';
         case 'castleChoice': return r === 'in' ? 'Combatir dentro del castillo (asedio)' : 'Combatir fuera del castillo';
