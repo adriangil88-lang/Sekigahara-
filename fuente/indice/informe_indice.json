@@ -1,0 +1,79 @@
+{
+ "n": 443,
+ "estados": {
+  "no_normativa": 128,
+  "cubierta": 315
+ },
+ "propia": 168,
+ "normativas": 315,
+ "errores": [],
+ "limites": [
+  "De 315 frases normativas, 168 tienen una comprobación propia (31 con aserción específica de esa frase, 18 con anclaje manual a una prueba concreta, el resto con una aserción de su sección citada por ≤6 frases) y 147 dependen solo de pruebas amplias (citadas por más de 6 frases).",
+  "0 frases solo se anclan por heredar la sección padre (no hay prueba de su sección exacta).",
+  "Una frase «cubierta» significa que existe una prueba que ejerce la regla de su sección y pasa; el anclaje por sección NO demuestra que la prueba compruebe exactamente esa frase (salvo las ancladas por aserción específica).",
+  "La clasificación «no normativa» (ejemplos, componentes, títulos, historia y notas de diseño, páginas 13–20 sin extraer) la hizo una persona-modelo (yo) con reglas y una lista manual: puede haber una frase normativa mal clasificada.",
+  "El índice, las pruebas y los modelos los escribió el mismo autor que el motor: el riesgo de error común (misma lectura equivocada) sigue existiendo; solo lo reduce el modelo independiente de combate y las fuentes distintas (PDF, FAQ).",
+  "El PDF del reglamento no está en el repositorio (copyright): la comprobación de cambios del reglamento solo corre donde se aporte (REGLAMENTO_PDF).",
+  "exh_siege.js (exhaustivo de asedio, ~minutos) no se re-ejecuta en cada comprobación: se corre en la regresión completa.",
+  "No se han suministrado registros de partidas reales (mesa o Tabletop Simulator): no se ha reproducido ninguna partida real y no se inventa ninguna.",
+  "El modelo independiente de combate no modela retiradas, bajas por arrollada, elección de castillo (8.9.2) ni decisiones inválidas del jugador (las cubren exh_retreat, exh_overrun y las pruebas de opciones).",
+  "Duda D2 (4.2 control de recursos tras batalla) sin prueba propia: ¿Un bloque que entra en un recurso enemigo con combate pendiente cambia su control al entrar, o solo si luego gana?",
+  "Duda D3 (FAQ nº 46 reclutar a un castillo sitiado) sin prueba propia: ¿Reclutar en una localización de reclutamiento propia que está sitiada por el enemigo está permitido?",
+  "Duda D6 (9.3 Mōri retiran como los demás) sin prueba propia: ¿Los Mōri llegados a Osaka se pueden retirar con las reglas normales de retirada?",
+  "Duda D5: Prueba cercana (R14.1 cubre la retirada del atacante derrotado), no el caso exacto del castillo sin salida de bloques."
+ ],
+ "dudas": [
+  {
+   "id": "D1",
+   "regla": "8.9.1/8.9.2 y FAQ comunitario",
+   "duda": "Asedio con refuerzos: el reglamento (lectura literal) deja que un grupo propio de ≤2 bloques se quede en el castillo aunque hayan llegado refuerzos; el FAQ de la comunidad dice «siempre batalla».",
+   "resolucion": "Lectura literal del reglamento, porque el FAQ de la comunidad no es resolución del diseñador.",
+   "prueba": "oracle_ext#R8.101",
+   "pregunta": "¿Si llegan refuerzos a un castillo sitiado, el sitiado con ≤2 bloques dentro puede quedarse dentro, o hay siempre batalla abierta?"
+  },
+  {
+   "id": "D2",
+   "regla": "4.2 control de recursos tras batalla",
+   "duda": "El FAQ de la comunidad dice que el control solo cambia si gana el atacante; el reglamento 4.2 dice que cambia al entrar o pasar.",
+   "resolucion": "Reglamento 4.2 literal (cambia al entrar/pasar). Es un límite declarado: no hay ruling del diseñador.",
+   "prueba": null,
+   "pregunta": "¿Un bloque que entra en un recurso enemigo con combate pendiente cambia su control al entrar, o solo si luego gana?",
+   "nota": "Sin prueba propia de esta duda: se declara como límite."
+  },
+  {
+   "id": "D3",
+   "regla": "FAQ nº 46 reclutar a un castillo sitiado",
+   "duda": "No hay respuesta del diseñador: ¿se puede reclutar a un castillo sitiado?",
+   "resolucion": "Se permite solo con bloque propio ya presente y sin iniciar combate (lectura de las respuestas sobre reclutar con enemigo dentro).",
+   "prueba": null,
+   "pregunta": "¿Reclutar en una localización de reclutamiento propia que está sitiada por el enemigo está permitido?",
+   "nota": "Sin prueba propia de esta duda: se declara como límite."
+  },
+  {
+   "id": "D4",
+   "regla": "8.4.2 y Ii/Ishida",
+   "duda": "Carta doble con un bloque comodín (Ishida o Ii): ¿se despliegan dos bloques?",
+   "resolucion": "Solo se despliega un bloque (el comodín no comparte clan con el otro); el modelo independiente lo comprueba y la mutación contraria se detecta.",
+   "prueba": "scenarios2#R8.4.2 doble carta con bloque comodín despliega solo 1",
+   "pregunta": "Con una carta doble, ¿se puede desplegar Ishida o Ii junto a otro bloque de cualquier daimyo?"
+  },
+  {
+   "id": "D5",
+   "regla": "8.8 retirada al castillo",
+   "duda": "Un atacante derrotado solo se retira a un castillo si algún bloque salió de él (mejor lectura, no oficial).",
+   "resolucion": "Mejor lectura del reglamento; ruling de retirada al castillo con 2 bloques como máximo.",
+   "prueba": "oracle_ext#R14.1",
+   "pregunta": "¿Puede el atacante derrotado retirarse a un castillo del que no partió ningún bloque?",
+   "nota": "Prueba cercana (R14.1 cubre la retirada del atacante derrotado), no el caso exacto del castillo sin salida de bloques."
+  },
+  {
+   "id": "D6",
+   "regla": "9.3 Mōri retiran como los demás",
+   "duda": "Los Mōri que llegan a Osaka y luchan, ¿se retiran como los demás? (mejor lectura)",
+   "resolucion": "Se retiran como el resto de los bloques.",
+   "prueba": null,
+   "pregunta": "¿Los Mōri llegados a Osaka se pueden retirar con las reglas normales de retirada?",
+   "nota": "Sin prueba propia de esta duda: se declara como límite."
+  }
+ ]
+}

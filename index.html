@@ -591,8 +591,9 @@ body.desk #cap,body.desk #rlast{font-size:14px}
     var self = this;
     var okLoc = function (loc, n) {
       if (!self.hasUnits(loc, O(side))) return true;
-      if (self.blocksAt(loc, side).length > 0) return true;
-      return self.canOverrun(side, loc, n);
+      // FAQ muster-overrun / muster-into-enemy-held-recruitment (diseñador 2011-09-28/10-04/10-08): un reclutamiento NUNCA inicia combate ni arrollamiento:
+      // en un lugar con enemigos solo se recluta si ya hay bloques propios en él (el 4:1 arrolla con presencia propia)
+      return self.blocksAt(loc, side).length > 0;
     };
     recLocs.forEach(function (l) {
       // opción B: un bloque cualquiera

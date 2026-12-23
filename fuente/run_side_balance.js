@@ -1,0 +1,4 @@
+process.chdir('/home/claude/sek/build');const G=require('/home/claude/sek/build/engine.js'),AI=require('/home/claude/sek/build/ai.js'),fs=require('fs');const LV=JSON.parse(fs.readFileSync('levels.json'));
+function rng(seed){let a=seed|0;return function(){a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let w=[0,0],why={};for(let i=0;i<300;i++){const seed=900000+i*13,r=rng(seed),g=new G(seed);const ag=[0,1].map(s=>new AI.Agent(new AI.Policy({W:process.env.RAND?[{},{}]:LV.dificil.W,T:process.env.RAND?1e6:LV.dificil.T,rnd:r,learn:false})));const it=g.run();let x=it.next();while(!x.done)x=it.next(ag[x.value.side].decide(g,x.value));w[g.winner]++;const k=(g.reason||'').replace(/\d+/g,'').slice(0,28);why[k]=(why[k]||0)+1;}
+console.log('Ishida(0)',w[0],'Tokugawa(1)',w[1],why);

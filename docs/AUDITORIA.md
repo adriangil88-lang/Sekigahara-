@@ -311,3 +311,169 @@ Cambios: `extras.js` (nuevo), cuatro ganchos en `ui.js`, sesgos de estilo en `ai
 **Mutación de la bifurcación (10 mutantes):** carta propia por rama, reuso de tramo, penalización por tamaño, atravesar enemigos, una carta para dos grupos, bifurcar en lugar enemigo, recursos de la rama… todos detectados (cada uno por `oracle_ext.js` y/o `exh_move_forks.js` / `oracle_world.js`).
 
 **Límites incluidos en el oráculo (no solo en nota):** R8.101 (sitiado + refuerzo ≤ 2 bloques puede seguir dentro: lectura literal 8.9.1/8.9.2; el FAQ comunitario discrepa y no es del diseñador); las respuestas «best reading, unconfirmed» del FAQ se listan como tales.
+
+## Ronda v9 (oráculo externo, 91 comprobaciones)
+- Fuente: ~45 páginas más del FAQ de RulesPal (cartas dobles, Desafío de Lealtad, liderazgo, reclutar/arrollar, asedios, Mōri, control de recursos, orden de turno).
+- Nuevas comprobaciones R8.8a/b, R8.24/24b, R8.30b, R8.31, R8.41/42, R8.48, R8.57, R8.72/73, R8.79/80/83/85, R8.86, R8.106/107, R8.115: todas pasan. **El motor no cambia en v9** (idéntico a v8).
+- Mutación (9 mutantes): 7 detectados al instante; «castillo capturado da liderazgo» sobrevivió por un fallo de MI prueba (usé Osaka, que nunca cambia de dueño por el disco): corregida y el mutante ahora se detecta. «Ishida con doble» es equivalente: ninguna carta doble es de Ishida/Ii, la regla es defensiva.
+- LÍMITE documentado: FAQ «control de recurso» (lectura de la comunidad, sin ruling del diseñador): el cubo cambia solo si el atacante gana la batalla. El motor sigue la letra del 4.2 (cambia al entrar/pasar). Se mantiene hasta que el usuario decida.
+- LÍMITE: FAQ #46 (reclutar en castillo sitiado), ya documentado.
+- Sin verificar: ~60 de las 122 páginas del FAQ sin leer; riesgo de modo común (oráculos escritos por mí); sin pruebas en dispositivos reales.
+
+## Ronda v10 (oráculo externo, 95 comprobaciones)
+- Índice completo del FAQ de RulesPal obtenido (122 preguntas); en v8–v10 he leído ~75. Nuevas en v10: disco enemigo y asedio detienen el movimiento, marcha forzada hacia combate, una activación por lugar, reclutar una vez por fase y un daimyo por acción, bloques reclutados no se mueven, retiradas hacia combates, batalla campal en castillo con disco, Mōri que pierden, desertores como bajas.
+- Nuevas comprobaciones: R10.34, R10.35, R10.98, R10.109 (todas pasan). **El motor no cambia** (idéntico a v8).
+- Mutación: 3 mutantes nuevos (disco no detiene, atravesar asedio con propios, desertores no primero). Dos sobrevivieron al principio por pruebas débiles mías (aceptaban cualquier error de movimiento; ueda tenía bloques de inicio; la condición era `|| true`) → pruebas endurecidas (el error debe ser exactamente «debe detenerse ante el enemigo») y ahora detectan los 3.
+- Pendiente sin verificar: ~47 páginas del FAQ, riesgo de modo común, dispositivos reales. FAQ «una activación por lugar» y «marcha forzada hacia combate» son lectura de la comunidad: el motor las cumple.
+
+## Ronda v11 (oráculo externo, 100 comprobaciones)
+- Leídas otras ~14 páginas del FAQ (PV y control del castillo sitiado, recluta/mover en movimiento mínimo, penalización por tamaño y autopista por grupo, liderazgo no acumulable, reposición de cartas tras combate/asedio, el asedio continúa, retiradas del defensor y a castillo). En v8–v11 ≈ 90 de 122 leídas.
+- Nuevas comprobaciones: R11.33a/b, R11.44, R11.100, R11.91 (todas pasan). **El motor no cambia** (idéntico a v8).
+- Mutación: 4 mutantes (reclutar sin gastar acción, sitiados que salen, defensor que retira al origen del atacante o entre enemigos): detectados. Dos de mis pruebas iniciales eran vacías (sin petición capturada); endurecidas con aserciones estrictas.
+- Sin verificar: ~30 páginas del FAQ, riesgo de modo común, dispositivos reales. Dos páginas dieron límite de tasa del servicio de fetch y no se leyeron (card-count y retreat-attacker-where).
+
+## Ronda v12 (oráculo externo, 104 comprobaciones)
+- Índice completo del FAQ (122) de nuevo obtenido. Leídas 8 páginas más (pasar por bloques propios, combate declarado en todo lugar y dueño activo que se queda dentro, empate = defensor, el defensor no se retira antes, Impacto sin tope y por batalla, Impacto solo de bloques desplegados, Edo–Ueda sin marcha forzada, iniciar asedio sin gastar acción). En v8–v12 ≈ 98 de 122.
+- Nuevas: R12.1, R12.6, R12.7, R12.8 (todas pasan). **El motor no cambia** (idéntico a v8).
+- Mutación: «Impacto con tope de 6 bajas» y «el perdedor no pierde +1» detectados. Una prueba mía inicial era vacía (usaba una función inexistente) → sustituida por una batalla real de 98 de Impacto.
+- Sin verificar: ~24 páginas del FAQ (reglas públicas/ocultas, orden de turno, cartas de Mōri, Ii, discos), riesgo de modo común, dispositivos reales.
+
+## Ronda v13 (oráculo externo, 111 comprobaciones)
+- Leídas 8 páginas más (semana 1 sin refuerzos, descartar la mitad redondeando abajo y robar 5/6, apuesta obligatoria, iniciativa de turno ≠ iniciativa de batalla, cartas gastadas no se reponen, Mōri con cualquier carta, Ii con cualquier carta, Ishida sin comodín). En v8–v13 ≈ 106 de 122 leídas.
+- Nuevas: R13.1, R13.2a/b, R13.3, R13.4, R13.5a/b (pasan). **El motor no cambia** (idéntico a v8).
+- Mutación: 5 mutantes detectados (mitad hacia arriba, empate de castillos con carta extra, Mōri no entra, refuerzo en semana 1). Un mutante («Ii acepta Desafío de Lealtad»): equivalente, el Desafío no encaja con ningún bloque por `cardMatches`.
+- Sin verificar: ~16 páginas del FAQ (información pública/oculta, barajar, discard-piles, símbolo de reclutamiento…), riesgo de modo común, dispositivos reales.
+
+## Ronda v14 (oráculo externo, 116 comprobaciones)
+- Leídas 8 páginas más: retirada del atacante, daño de asedio (7 por unidad, el defensor elige, el atacante no pierde), quién elige asedio/batalla, orden de combates, el sitiador puede no desplegar, último disco de Osaka, posición de discos, bonus de Impacto por daimyo. En v8–v14 ≈ 114 de 122 leídas.
+- Nuevas: R14.1, R14.2, R14.3, R14.5, R14.6 (pasan). **El motor no cambia** (idéntico a v8).
+- Mutación: 3 nuevos (atacante se retira a cualquier lado, Toyotomi elegible antes que los bloques, Toyotomi muerto sin victoria): detectados. El primer intento de R14.5 falló por mi prueba (los Mōri aparecen al declarar combate en Osaka; había que vaciar la caja, y la victoria se lanza como GameOver dentro del combate).
+- Sin verificar: ~8 páginas (información pública/oculta, barajar, símbolo de reclutamiento…), riesgo de modo común, dispositivos reales.
+
+## Ronda v15 (oráculo externo, 122 comprobaciones)
+- Leídas 8 páginas más: control del castillo por presencia, líder declarado sin mostrarse, marcha forzada por grupo, tramo de camino una sola vez (excepto retiradas), asedio al llegar, el jugador activo siempre ataca, líderes gratis seguidos, bajas (⌊Impacto/7⌋ + 1 al perdedor, mínimo 1). En v8–v15 he leído unas 112 de 122. Quedan unas 10 sin leer: información pública/oculta (pilas de descarte, tamaño de mano, barajar, bloques ocultos, reclutados visibles), puntos de líder, símbolo de reclutamiento, cartas de movimiento por turno, Ishida con cualquier carta, fórmula del ataque especial y no retirarse antes de acabar la batalla (varias ya cubiertas por pruebas de rondas previas).
+- Nuevas: R15.1a/b, R15.2a/b, R15.5a/b (pasan). **El motor no cambia** (idéntico a v8).
+- Mutación: 3 mutantes (líderes gratis tras carta, tramo reutilizable, refuerzo semana 1): detectados.
+- Sin verificar: riesgo de modo común (oráculos míos), dispositivos reales, PDF de expansión, lecturas «mejor lectura» de la comunidad.
+
+## Ronda v16 (oráculo externo, 129 comprobaciones)
+- Leídas las últimas 8 páginas pendientes: Ishida/Ii con cualquier carta, fórmula del ataque especial (ejemplo 3 + 6 = 9), no retirarse antes de acabar, movimiento decidido cada turno, símbolo de reclutamiento, reclutas mostrados u ocultos, bloques ocultos hasta desplegarse, puntos de los líderes. Con esto he leído unas 120 de las 122 páginas del FAQ; las 2 restantes son de información pública (pilas de descarte, tamaño de mano), sin efecto en el motor.
+- Nuevas: R16.1a–d, R16.2, R16.3, R16.4 (pasan). **El motor no cambia** (idéntico a v8).
+- Mutación: 3 nuevos (ataque especial sin símbolos previos, símbolo solo del mismo daimyo, bloques visibles tras la batalla): detectados.
+- Sin verificar: riesgo de modo común (oráculos míos), dispositivos reales, PDF de expansión, lecturas «mejor lectura» de la comunidad sin ruling del diseñador.
+
+## Ronda v17 (oráculo externo, 133 comprobaciones) — ángulo nuevo: reglamento 2016, secciones débiles de la matriz
+- El FAQ ya está agotado en lo que afecta al motor (≈120/122 páginas). Cambio de ángulo: releí en `work/rules_clean.txt` las secciones que la MATRIZ marca con una sola cita (3.4 discos, 4.4 cajas de reclutamiento, 4.5 capitales, 5.2.3 refuerzos iniciales, 6.1 secuencia del turno) y las ligué a pruebas directas.
+- Nuevas: R17.1a/b (4 bloques en cada caja, 5 cartas, descarte de la apuesta, primer jugador igual en A y B), R17.2 (capitales como recursos con su color inicial), R17.3 (discos no movibles ni desplegables). Pasan. **El motor no cambia** (idéntico a v8).
+- Mutación: «Tokugawa empieza con 4 cartas» detectado.
+- Honesto: R17.1b (comprobación del descarte) y R17.3 (discos) son débiles; el resto de la cobertura del reglamento ya estaba en rondas previas. No hay más fuentes externas disponibles.
+
+## Ronda v18 — ángulo nuevo: respuestas basura (robustez adversaria)
+- El FAQ y el reglamento ya están cubiertos. Esta ronda ataca otra cosa: **qué hace el motor cuando un agente (o un cliente online malicioso/defectuoso) responde mal**. Nuevos `run_garbage.js` (invariantes) y `run_garbage_world.js` (oráculo del mundo): en el 25–60 % de las peticiones se sustituye la respuesta de la IA por basura (null, NaN, ids inexistentes, cartas del rival, cartas duplicadas, rutas a lugares inexistentes, bifurcaciones absurdas, respuestas de otro tipo de petición).
+- Resultado en el motor v8 (sin cambios): 150 + 120 partidas de invariantes y 120 del oráculo del mundo → **0 caídas, 0 violaciones**. Incluido en `regress.sh`.
+- Mutación: dos mutantes del saneado de cartas (aceptar cartas de la mano rival, aceptar cartas duplicadas) → ambos detectados (caídas). La basura con cartas duplicadas hubo que añadirla porque el primer intento no detectaba el segundo mutante.
+- No cubre: respuestas basura en partidas online reales (la capa WebRTC no se prueba aquí), ni dispositivos.
+
+## Ronda v19 — nuevos modelos EXHAUSTIVOS: retiradas y arrollar
+- Hueco detectado: los modelos exhaustivos cubrían batallas, asedios y movimiento, pero no **retiradas** ni **arrollar**.
+- `exh_retreat.js`: 9 600 configuraciones (cada lugar del mapa × perdedor Ishida/Tokugawa × atacante/defensor × todos los subconjuntos de vecinos ocupados por el enemigo × orígenes de entrada × castillo controlado o no, incluidos los discos como unidades enemigas) contra un modelo escrito del FAQ de retirada: **0 discrepancias**.
+- `exh_overrun.js`: 38 880 casos (lugar × bando × 0–5 enemigos × 0–2 propios presentes × 0–17 que llegan × dueño del castillo) contra el umbral 4:1 y la inmunidad del dueño del castillo: **0 discrepancias**.
+- Mutación: 3 mutantes de retirada (defensor ignora origen, atacante sin origen, castillo no controlado como destino) detectados (573–2 546 discrepancias); 3 de arrollar (umbral «casi 4:1», dueño del castillo no inmune, «estrictamente más de 4:1») detectados (1 224–1 944 discrepancias).
+- El motor no cambia (idéntico a v8). Añadidos a `regress.sh`.
+
+## Ronda v20 — FALLO REAL del motor corregido (reclutar contra un lugar con solo enemigos)
+- Fuente: FAQ «muster-overrun» y «muster-into-enemy-held-recruitment» (diseñador mcalkins, BGG 2011-09-28 / 10-04 / 10-08) + reglamento 7.2 «Mustering Into Combat»: un reclutamiento nunca inicia un combate ni un arrollamiento; solo apoya uno iniciado por bloques del tablero. Con solo enemigos en el lugar no se puede reclutar; con un bloque propio ya presente sí (3+ reclutados arrollan a 4:1).
+- Fallo: `musterOptions` permitía reclutar en un lugar solo con enemigos si el grupo reclutado llegaba a 4:1 (`canOverrun`). Corregido: `okLoc` ahora exige que no haya enemigos o que ya haya bloques propios.
+- Oráculo externo: R20.1 y R20.2 (135 comprobaciones). El motor v19 falla R20.1. `oracle_options.js` tenía la misma regla antigua (riesgo de modo común, hallado por la regresión: 38 y 22 violaciones) y se corrigió a la regla del FAQ.
+- Regresión completa y oráculo de opciones tras la corrección: 0 violaciones. App reconstruida con el motor v20.
+- Límite: el modelo exhaustivo de reclutamiento (`exh_muster.js`) queda pendiente.
+
+## Ronda v21 — modelos exhaustivos de reclutamiento y refuerzo (sin cambios de motor)
+- `exh_muster.js` (7.2 + FAQ muster-overrun / muster-into-enemy-held-recruitment): todos los lugares de reclutamiento × bando × contenido de la caja (vacía, 1 bloque, todos los de un daimyo, mezclas) × enemigos (bloques o disco) × bloques propios presentes. Compara `musterOptions` con un modelo independiente del texto (B = un bloque a cualquier lugar propio; A = todos los de un daimyo cuyo mon coincide; con enemigos solo si ya hay bloques propios) y ejecuta cada opción con `doMuster` (colocación, salida de la caja, bloques A mostrados, B no). 3.936 casos, 0 discrepancias. Mutantes detectados: motor v19 (22), A solo 1 bloque, A sin mostrar, siempre permitido, no sale de la caja.
+- `exh_reinf.js` (6.2): semanas 2–7 × castillos × recursos × mano 0–9. Descarte de la mitad redondeando abajo, 5 cartas (+1 con MÁS castillos, sin extra en empate), 2 bloques (sem. 2–4) o 1 (5–7) +1 con MÁS recursos (empate: ambos). 2.880 casos, 0 discrepancias. Mutantes detectados: empate de castillos, empate de recursos, mitad redondeada hacia arriba.
+- Ambos añadidos a `regress.sh`. Límite: el oráculo lo escribo yo (riesgo de modo común); la ronda v20 lo demostró con `oracle_options.js`.
+
+## Ronda v22 — modelo exhaustivo del fin de partida (sin cambios de motor)
+- `exh_end.js` (2.1 y 2.2): 6.152 casos. (a) 512 repartos de castillos × 12 repartos de recursos: se ejecuta `run()` completo (7 semanas vacías) y se compara ganador, texto de PV y `vp()` con 2 PV/castillo + 1 PV/recurso, empate para Ishida. (b) Las 8 combinaciones de Mitsunari muerto × Ieyasu muerto × Hideyori capturado: gana Ishida si cae Ieyasu (aunque caiga también Mitsunari), Tokugawa si cae Mitsunari o se captura a Hideyori. 0 discrepancias.
+- Mutantes detectados: empate a Tokugawa (269), castillo = 1 PV, ambas victorias → Tokugawa (3), captura de Hideyori sin victoria (1).
+- Límite: oráculo escrito por mí (modo común); el reparto de recursos del mapa se verificó en `oracle_data`.
+
+## Ronda v23 — modelo exhaustivo de los Mōri (9.3), sin cambios de motor
+- `exh_mori.js`: caja Mōri de 0 a 5 bloques × mano 0–7 × cartas pedidas 0–6 × elección del primero/último. Modelo del texto: una carta sacrificada = un bloque de la caja a Osaka; tope = min(mano, caja); el líder Mōri llega siempre el último; las cartas gastadas son exactamente las sacrificadas. 672 casos, 0 discrepancias.
+- Mutantes detectados: sin tope por la caja (602), líder no último (36), una carta de más (224). Mutante equivalente (no es fallo): «llegada no boca arriba», porque los bloques Mōri están boca arriba desde la caja (9.3).
+- Nota de proceso: una regresión larga se cortó en «meta 100» (proceso en segundo plano interrumpido, no un fallo del motor); se relanzó el resto y terminó en FIN sin violaciones.
+
+## Ronda v24 — modelo exhaustivo de los mazos (sin cambios de motor)
+- `exh_deck.js` (reglamento 3.x y «cuando se agota el mazo de robo se baraja el descarte»): 5.880 casos = bando × mazo 0–6 × descarte 0–6 × mano 0–3 × robar 0–14. Modelo: robadas = min(n, mazo+descarte); la mano solo crece en lo robado y nunca se baraja; el total de cartas se conserva, sin duplicados ni cartas del otro bando; solo hay `reshuffle` si hacía falta (n > mazo y descarte > 0) y entonces solo entra el descarte. 0 discrepancias.
+- Mutantes detectados: barajar también la mano (7.216), reshuffle prematuro (cuelga con error), tope de 6 cartas robadas (3.072). Mutante equivalente: `continue` en lugar de `break` con ambos montones vacíos (mismo resultado).
+- Comprobado antes: el modelo completo de una batalla (`exh_model.js`) ya cubre Desafíos de Lealtad (8.6) con un modelo independiente; no se repite.
+
+## Ronda v25 — segunda fuente externa: el propio mod de Steam (sin cambios de motor)
+- Hasta ahora las fuentes externas eran el reglamento 2016, el FAQ y el .vmod. Esta ronda contrasta con **el mod de Steam** (`save.json` + `global.lua`), que es otra implementación independiente del montaje.
+- `oracle_mod.js` (200 comprobaciones, 20 semillas; lee `save.json` si está): casillas aleatorias del mod 14 Ishida / 12 Tokugawa = 10/8 del mapa + 4/4 de la caja de refuerzos del motor (5.2.2–5.2.3); bolsas del mod 32 / 34 bloques = bolsa + caja + aleatorios del motor; mazos 55 / 55 cartas; 5 cartas iniciales por bando (5.1; la 6.ª solo en refuerzos, 6.2). 0 fallos. Mutante (robo inicial de 6) detectado.
+- Reglamento 2013 (el que lleva el mod) frente a 2016: la extracción del 2013 viene en dos columnas mezcladas, así que no hay diff automático fiable; se comprobaron a mano las reglas con riesgo (reposición 8.10, 7 de Impacto por baja, tie al defensor, mitad hacia abajo, líderes sin carta, arrollamiento 4:1): coinciden. Límite documentado: diff completo sin hacer.
+
+## Ronda v26 — posiciones del montaje frente al mod de Steam (sin cambios de motor)
+- `oracle_mod.js` amplía la comparación con el mod: los 30 bloques fijos del mod (Custom_Model «Ishida» 16 y «Tokugawa» 14), agrupados por proximidad, forman 3 grupos de Ishida (6 + 5 + 5, uno es la caja Mōri) y 4 de Tokugawa (3 + 4 + 4 + 3). El motor tiene exactamente esos tamaños por lugar de montaje (Osaka 6, Aizu 5, caja Mōri 5; Sendai 3, Kiyosu 3, Edo 4, Kanazawa 4) y el orden oeste→este y norte→sur de los grupos del mod coincide con el de los lugares del mapa (Osaka < Kiyosu < Kanazawa < Edo < Aizu < Sendai en x; y en z invertida). 210 comprobaciones, 0 fallos.
+- Mutante detectado: mover un bloque Uesugi de Aizu a Osaka en los datos (2 fallos).
+- Límite: el mod no nombra los bloques (modelos anónimos), así que se verifican tamaños y geometría de los grupos, no la identidad de cada bloque (esa sigue verificándose con el .vmod en `oracle_data`).
+
+## Ronda v27 — modelo exhaustivo del control de castillos (sin cambios de motor)
+- `exh_holder.js` (4.3 y 8.9.3): 352 casos = cada castillo × 0–3 bloques de cada bando × disco presente/ausente × titular previo. Modelo del texto: controla quien tiene unidades y el rival no; sin unidades vuelve a su alineación natural; con ambos presentes (asedio) conserva al titular; los discos cuentan como unidades de su bando. 0 discrepancias.
+- Mutantes detectados: no revierte a su alineación natural, el asedio cede el castillo, el disco no cuenta.
+- Observación honesta: tras 27 rondas, solo la v20 halló un fallo real; las rondas posteriores de modelos exhaustivos ya no encuentran nada nuevo. Las áreas sin modelo exhaustivo propio son la IA (no es de reglas) y las capas de interfaz/online.
+
+## Ronda v28 — segundo ejemplo trabajado del reglamento: la arrollada en movimiento (sin cambios de motor)
+- `scenario_book2.js` reproduce el ejemplo de 7.4.2 del libro (p. 8) con las órdenes reales de movimiento (`validateMove` + `execMove`): el defensor tiene 1 bloque; un apilamiento de 2 entra y no arrolla (2 < 4); un segundo de 2 llega, hace 4 contra 1, el defensor cae y ese apilamiento puede seguir moviéndose (con una marcha forzada para tener alcance); el primero contribuyó, se queda y no puede volver a moverse (se comprueba por una ruta libre, no por tramo repetido). 8 comprobaciones, 0 fallos.
+- Mutantes detectados: umbral 5× en vez de 4×, bloques movidos sin marcar, sin arrollada durante el movimiento.
+- Autocrítica del proceso: la primera versión del test aceptaba cualquier cosa por un error mío de orden de argumentos (descripción pasada como condición) y los mutantes sobrevivían; se detectó porque los mutantes no morían, se corrigió y se rehízo la prueba con las condiciones reales. Los tests nuevos de las rondas v20–v27 se revisaron: todos tienen mutantes que mueren.
+
+## Ronda v29 — EJEMPLO DE MOVIMIENTO del libro (p. 7) con la geometría real del mapa (sin cambios de motor)
+- Se leyó la imagen de la página 7 del PDF (no solo el texto): el diagrama muestra A en Osaka (castillo amigo), la autopista Osaka–Kioto–Minakuchi–Kuwana, B en Sawayama, C (bloque suelto), D (con líder) y E (con liderazgo, recorrido no todo autopista).
+- `scenario_book3.js` (13 comprobaciones, jugando como Ishida): el mapa del motor tiene exactamente esa cadena de autopistas; A (5 bloques, castillo = liderazgo) mueve 2 lugares y no llega a Kuwana; con un bloque menos (4) mueve 3 y llega a Kuwana; tras mover A, B no puede usar Kioto–Minakuchi («tramo ya usado») pero sí terminar en Kioto (liderazgo de la capital Kioto de su color); C mueve 1 y no 2; D (líder) mueve 2 y no 3; E (liderazgo, camino mixto) mueve 2 y no 3.
+- Mutantes detectados: sin penalización de 5–8 bloques, penalización desde el 6.º, tramos no marcados como usados.
+- Nota: mi primer intento jugaba como Tokugawa y fallaba; no era un fallo del motor (el castillo de Osaka solo da liderazgo a su bando natural, 7.3.4), era un error del test; corregido.
+
+## Ronda v30 — montaje inicial según el DIAGRAMA del reglamento (p. 4), sin cambios de motor
+- Fuente nueva: la imagen del PDF del reglamento (no su texto). Se leyó el diagrama «starting setup»: bloques por lugar — Ishida: Osaka 8, Kioto 2, Gifu 2, Ueda 3, Aizu 6, caja Mōri 5, caja de refuerzos 4; Tokugawa: Miyazu 1, Kanazawa 5, Kiyosu 4, Anotsu 1, Edo 6, Hakone 1, Sendai 4, caja de refuerzos 4; y los bloques aleatorios («?»): Ishida Osaka 2, Kioto 2, Gifu 2, Ueda 3, Aizu 1; Tokugawa Miyazu, Anotsu, Kiyosu, Kanazawa, Sendai y Hakone 1 cada uno y Edo 2.
+- `oracle_book_setup.js` (152 comprobaciones, 30 semillas): el motor coincide en lugares, cantidades, aleatorios, cajas y caja Mōri boca arriba. Coincide además con el mod de Steam (v25–v26) y con el .vmod: tres fuentes independientes más el motor.
+- Mutantes detectados: mover un bloque de Aizu a Osaka (30 fallos), un aleatorio menos en Ueda (31).
+- Límite: el diagrama solo permite leer cantidades y «?», no la identidad de cada bloque fijo (símbolos demasiado pequeños); la identidad sigue verificada con el .vmod en `oracle_data`.
+
+## Ronda v31 — red de autopistas y lugares de recursos según el DIBUJO del mapa (p. 4), sin cambios de motor
+- Fuente: la imagen del mapa del reglamento (recortada a 300 ppi, leída visualmente). `oracle_book_map.js` (57 comprobaciones): las 18 autopistas visibles (Kioto–Minakuchi–Kuwana–Kiyosu–Okazaki–Hamamatsu–Sunpu–Numazu–Hakone–Edo; Kioto–Sawayama–Gifu–Iwamura–Kiso–Suwa–Saku–Takasaki–Oshi–Edo) existen en el motor y no sobra ninguna (total 19 con Osaka–Kioto); los 7 lugares de recursos rojos (Tsuruga, Takeda, Kuwana, Kiso, Takasaki, Niigata, Shirakawa) están marcados y 30 lugares grises visibles no lo están.
+- Mutante detectado: convertir Hamamatsu–Sunpu en carretera normal (2 fallos). Datos restaurados.
+- Límite: solo se verificó la mitad inferior/derecha visible del recorte; las carreteras normales (43) no se contrastaron una a una con la imagen.
+
+## Ronda v32 — zona norte del mapa y pista de reclutamiento según el DIBUJO (p. 4), sin cambios de motor
+- Fuente: la imagen del mapa y de la pista de turnos del reglamento. `oracle_book_map2.js` (16 comprobaciones): caminos visibles Tsuruga–Kitanosho–Kanazawa–Toyama–Takeda–Nagaoka–Niigata–Murakami–Yamagata, Tsuruga–Miyazu–Ayabe, Himeji–Osaka/Ayabe, Tsuruga–Sawayama; ausencia de enlaces directos inexistentes (Takeda–Tsuruga, Niigata–Takeda); pista de reclutamiento semanas 2–7 = 2,2,2,1,1,1.
+- Mutante detectado: semana 5 con 1 en vez de 2 (1 fallo). Datos restaurados.
+- Límites: las carreteras del centro y este (Aizu, Sendai, Kanto) no se contrastaron una a una con la imagen; la identidad de los bloques del dibujo no es legible.
+
+## Ronda v33 — «Incluye todo en el oráculo»: carreteras completas, empaquetado, interfaz y registro de límites DENTRO del oráculo
+- `oracle_book_map3.js` (87 comprobaciones): igualdad exacta de conjuntos entre las 43 carreteras normales del motor y las leídas del dibujo de la p. 4 (norte, centro, este y sur). Mutante (Kofu–Numazu → Kofu–Sunpu) detectado con 2 fallos. Las 4 carreteras tapadas por pilas en el dibujo se declaran dentro del propio oráculo y se comprueban solo por existencia.
+- `oracle_limits.js`: comprueba que las dos apps (`sekigahara_app.html` y la PWA) contienen el motor v20 (muestras idénticas de `musterOptions`), `sw.js` con versión y `manifest.json` válido; y REGISTRA con estado explícito cada límite (12 entradas: VERIFICADO / PARCIAL / NO VERIFICADO / LÍMITE DOCUMENTADO / PENDIENTE DE ORDEN), de modo que nada quede solo como nota.
+- `smoke_ui.py`: Chromium headless + WebGL por software, tres pantallas (390×844, 844×390, 1180×820): se crea la partida y no hay errores de página. Mutante (excepción inyectada en el script) detectado. No sustituye a un dispositivo real.
+- Sin cambios de motor. Sigue sin verificarse: dispositivo real (iPhone/iPad/Edge) y capa online con pares reales — ambos figuran como NO VERIFICADO dentro del oráculo.
+
+## Ronda v34 — capa ONLINE verificada de extremo a extremo (en local), sin cambios de motor
+- Hasta ahora la capa online figuraba como «no verificada». `smoke_online.py` abre dos páginas Chromium, hace la señalización WebRTC real por el flujo de la propia interfaz (crear partida → copiar oferta → pegar en el invitado → copiar respuesta → conectar), y comprueba: misma semilla, bandos opuestos, ambos en modo online, ~500 pasos aleatorios de interfaz en los dos lados (más de 20 respuestas reales) y estado idéntico en ambos (semana, turno, PV, posición y movimiento de todos los bloques, muertos). Resultado: 6/6 OK.
+- Mutante detectado: el invitado usa la semilla +1 → fallan semilla, jugadas y estado (3 fallos).
+- Límites (declarados en `oracle_limits.js`): no probado con red real (NAT, servidor STUN, latencia, pérdida de conexión), ni en móviles reales; las partidas asíncronas por GitHub no tienen prueba automática.
+
+## Ronda v35 — partidas ASÍNCRONAS por GitHub verificadas con una API simulada, sin cambios de motor
+- `smoke_async.py`: dos contextos de navegador (usuarios `userA`/`userB`, tokens distintos) comparten un servidor de GitHub SIMULADO (interceptado en `api.github.com`: /user, issues, comentarios con paginación, PATCH). A crea la partida (issue con cabecera), B la lista (filtrada por host/invitado) y la abre; ambos juegan ~60 s de pasos aleatorios de interfaz y luego se deja que el que va por detrás alcance al otro. Comprueba: B ve la partida, bandos opuestos, ≥10 comentarios (tandas) publicados por los dos bandos, mismo número de respuestas y estado idéntico (semana, turno, PV, bloques, muertos), sin errores de página. Resultado: 7/7 OK.
+- Mutante detectado: descartar la decisión nº 1 al aplicar comentarios (`+k > T.n0 + 1`) → A queda esperando para siempre (4 fallos).
+- Mi primer servidor simulado tenía un fallo propio (la expresión de página casaba con `per_page`); lo corregí: confirma por qué cada oráculo necesita su mutante.
+- Límites (en `oracle_limits.js`): no probado contra la API real de GitHub (límites de tasa, notificaciones por mención, permisos/caducidad del token, gist de copia en la nube).
+
+## Ronda v36 — verificación automática de exactitud al reglamento
+
+Motor: sin cambios (v20). Esta ronda no encontró ningún fallo real nuevo del motor; añade vigilancia automática.
+
+1. **Índice frase a frase** (`indice/`, oráculo `audit_indice_reglas.js`): 443 frases del reglamento 2016 (páginas 2–12, huella sha1 + sección + página; no se guarda el texto): 315 normativas «cubiertas», 128 no normativas (con motivo), 0 huecos. El oráculo comprueba sin intervención humana: estado de cada frase, que cada prueba citada exista y pase (registro `indice/registro.json`, 753 aserciones, 0 fallos; las pruebas rápidas se re-ejecutan en vivo), registro no desfasado (huellas del motor, datos y pruebas), huella global del índice, re-extracción del PDF por huella (ruta `REGLAMENTO_PDF`; el PDF no se sube) y **autoprueba con 8 corrupciones (8/8 detectadas)**. Se escribieron `indice/pruebas_frase.js` (13 aserciones directas: 3.1, 3.4, 4.1, 4.4, 4.5) y anclajes manuales (7.3.5, 7.4.2, 8.2.3, 8.3.1, 8.9.3).
+   - **Límite declarado dentro del oráculo:** 168 de 315 frases normativas tienen comprobación propia (31 con aserción específica de la frase, 18 con anclaje manual, el resto con una aserción de su sección citada por ≤6 frases); 147 dependen solo de pruebas amplias.
+2. **Modelo independiente de combate** (`modelo_combate.js`, 8.1–8.10, escrito solo desde el texto): 120 partidas, 1998 batallas, 1055 asedios, 338 desafíos de lealtad, 38.616 comprobaciones, 0 discrepancias, incluido el conjunto de opciones. **Mutación del motor: 19 mutantes, 19 detectados** (dos sobrevivían: el modelo no generaba dobles con comodín como primer bloque ni miraba el orden de las peticiones de bajas; se endureció el modelo y ahora los detecta). Límite: no modela retiradas, arrolladas, elección de castillo 8.9.2.
+3. **Partidas reales:** no se aportaron registros; no se reprodujo ninguna partida real (declarado en el oráculo).
+4. **Dudas de interpretación** (`indice/dudas.json`, 6): 3 con prueba existente que pasa, 3 sin prueba propia (declaradas como límite en el oráculo, con su pregunta para una persona).
+5. **Prueba visual** (`smoke_visual.py`, Chromium headless con swiftshader): 390×844 y 844×390; jugando hasta batallas y asedios, ninguna ventana se sale de pantalla ni desborda, las ventanas se arrastran, 0 errores de consola. No medido: dispositivo real, gestos táctiles, rendimiento 3D; el juego no usa dados (tablas e Impacto). Observación: una ventana arrastrada puede quedar parcialmente fuera de pantalla por diseño (se puede volver a arrastrar).

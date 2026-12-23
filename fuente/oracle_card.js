@@ -3,7 +3,7 @@
  *   Distancia: base 1; toda autopista +1; liderazgo +1; marcha forzada +1; tamaño 1-4:0, 5-8:-1, 9-12:-2, 13-16:-3, 17+:-4 (no puede moverse).
  *   Reclutamiento (pista del mapa): semanas 2-4 → 2, semanas 5-7 → 1. Puntos: 2 por castillo, 1 por recurso. Reposición: 1 por cada 2 bajas (batalla) / 1 por baja (asedio). */
 const G = require('./engine.js'), D = require('./data.js');
-let ok = 0, bad = 0; const t = (n, c, m) => { if (c) ok++; else { bad++; console.log('✗', n, m || ''); } };
+let ok = 0, bad = 0; const __REG=require('./indice/reg.js'); const t = (n, c, m) => { __REG.rec('oracle_card',n,!!c,n); if (c) ok++; else { bad++; console.log('✗', n, m || ''); } };
 const CARD_PEN = n => n >= 17 ? 4 : n >= 13 ? 3 : n >= 9 ? 2 : n >= 5 ? 1 : 0;
 // pista de reclutamiento del mapa (imagen): «- 2 2 2 1 1 1»
 t('pista de reclutamiento del mapa', JSON.stringify(D.recruitTrack.slice(1)) === JSON.stringify([0, 2, 2, 2, 1, 1, 1]) || JSON.stringify(D.recruitTrack) === JSON.stringify([0, 0, 2, 2, 2, 1, 1, 1]), JSON.stringify(D.recruitTrack));

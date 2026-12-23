@@ -1,0 +1,3993 @@
+{
+"extractor": "v1",
+"n": 443,
+"frases": [
+{
+"id": 1,
+"h": "704ee9d9acdd",
+"sec": "0",
+"pag": 2,
+"ini": "Introduction. . . . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 2,
+"h": "851f13fd17c7",
+"sec": "0",
+"pag": 2,
+"ini": "2 Victory Conditions . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 3,
+"h": "23d759223025",
+"sec": "0",
+"pag": 2,
+"ini": "2 Game Pieces . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 4,
+"h": "2bfc0a22e86b",
+"sec": "0",
+"pag": 2,
+"ini": "2 Locations . . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 5,
+"h": "3faddc29a5d5",
+"sec": "0",
+"pag": 2,
+"ini": "4 Initial Setup . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 6,
+"h": "ce9d2bbdd901",
+"sec": "0",
+"pag": 2,
+"ini": "5 Weekly Cycle . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 7,
+"h": "9d1a3fa06e74",
+"sec": "0",
+"pag": 2,
+"ini": "5 Movement. . . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 8,
+"h": "890d279adaf6",
+"sec": "0",
+"pag": 2,
+"ini": "6 Combat . . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 9,
+"h": "6f80b26e6968",
+"sec": "0",
+"pag": 2,
+"ini": "8 Special Rules . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 10,
+"h": "4ea6d6205172",
+"sec": "0",
+"pag": 2,
+"ini": "12 Historical Notes . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 11,
+"h": "8cbee3aa6249",
+"sec": "0",
+"pag": 2,
+"ini": "13 Design Notes. . . . .",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 12,
+"h": "bee6aaeb08cf",
+"sec": "1",
+"pag": 2,
+"ini": "Sekigahara is a 2-player game depicting the",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 13,
+"h": "14f54377d9e1",
+"sec": "1",
+"pag": 2,
+"ini": "One player assumes the role of Tokugawa",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 14,
+"h": "2993b7de408e",
+"sec": "1",
+"pag": 2,
+"ini": "The other becomes Ishida Mitsunari, champion of",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 15,
+"h": "c91acb9cb735",
+"sec": "1",
+"pag": 2,
+"ini": "Each leader assembled a coalition of daimyo",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 16,
+"h": "db9656d0a0cd",
+"sec": "1",
+"pag": 2,
+"ini": "The war was decided at a crossroads",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 17,
+"h": "577c7f2711a7",
+"sec": "1",
+"pag": 2,
+"ini": "A complete game of Sekigahara includes:",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 18,
+"h": "32ddaa022757",
+"sec": "1",
+"pag": 2,
+"ini": "1 22x34 inch map",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 19,
+"h": "bbc7ac0e7702",
+"sec": "1",
+"pag": 2,
+"ini": "1 and 1/2 sheets of stickers",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 20,
+"h": "83ffebcd744b",
+"sec": "1",
+"pag": 2,
+"ini": "96 rectangular blocks (48 gold and 48",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 21,
+"h": "8932d4524af3",
+"sec": "1",
+"pag": 2,
+"ini": "20 small cubes, 10 of each color",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 22,
+"h": "bee51f81812c",
+"sec": "1",
+"pag": 2,
+"ini": "2 gold disks",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 23,
+"h": "d367603055a0",
+"sec": "1",
+"pag": 2,
+"ini": "1 square block",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 24,
+"h": "437ea216b4e3",
+"sec": "1",
+"pag": 2,
+"ini": "2 decks of cards (one for each",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 25,
+"h": "dab0c002982b",
+"sec": "1",
+"pag": 2,
+"ini": "2 reference cards (identical)",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 26,
+"h": "e48b9f71e2e6",
+"sec": "1",
+"pag": 2,
+"ini": "this rulebook If you have any questions",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 27,
+"h": "b60d0f43bba8",
+"sec": "1",
+"pag": 2,
+"ini": "Applying the Stickers Apply the gold-colored Ishida",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 28,
+"h": "4117c2a33d9e",
+"sec": "1",
+"pag": 2,
+"ini": "All blocks and disks receive only one",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 29,
+"h": "f1ed1711d2e3",
+"sec": "1",
+"pag": 2,
+"ini": "There are no stickers for the small",
+"estado": "no_normativa",
+"motivo": "introducción/componentes/índice"
+},
+{
+"id": 30,
+"h": "7216297a6eb4",
+"sec": "2.1",
+"pag": 2,
+"ini": "The Tokugawa player wins instantly if Ishida",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 31,
+"h": "2c8af5728737",
+"sec": "2.1",
+"pag": 2,
+"ini": "The Ishida player wins instantly if Tokugawa",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 32,
+"h": "d6ba4b05e4d3",
+"sec": "2.1",
+"pag": 2,
+"ini": "If both sides win instant victory in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 33,
+"h": "6f9b7594cf0b",
+"sec": "2.1",
+"pag": 2,
+"ini": "Ishida Mitsunari",
+"estado": "no_normativa",
+"motivo": "rótulo de figura"
+},
+{
+"id": 34,
+"h": "a84ba3566107",
+"sec": "2.2",
+"pag": 2,
+"ini": "Victory points are counted if the end",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 35,
+"h": "319f70ae81b0",
+"sec": "2.2",
+"pag": 2,
+"ini": "Players score two points for each castle",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 36,
+"h": "8e481ada79f5",
+"sec": "2.2",
+"pag": 2,
+"ini": "The higher total wins the game.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 37,
+"h": "b5adadb7696b",
+"sec": "2.2",
+"pag": 2,
+"ini": "A tie in victory points is broken",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 38,
+"h": "ea2f433349e2",
+"sec": "3.1",
+"pag": 2,
+"ini": "Tokugawa pieces are black; Ishida pieces are",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 39,
+"h": "f2573eaba717",
+"sec": "3.1",
+"pag": 2,
+"ini": "Blocks on the board should be aligned",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 40,
+"h": "1a22cb84d8fa",
+"sec": "3.2",
+"pag": 2,
+"ini": "Each block represents roughly 5,000 warriors.",
+"estado": "no_normativa",
+"motivo": "flavor histórico"
+},
+{
+"id": 41,
+"h": "a5383d674d79",
+"sec": "3.2",
+"pag": 2,
+"ini": "Each block corre sponds to a single",
+"estado": "no_normativa",
+"motivo": "descripción de componentes"
+},
+{
+"id": 42,
+"h": "317bbf9c3146",
+"sec": "3.2",
+"pag": 2,
+"ini": "The historical name of that daimyo can",
+"estado": "no_normativa",
+"motivo": "descripción de componentes"
+},
+{
+"id": 43,
+"h": "765bc6cbcbf1",
+"sec": "3.2",
+"pag": 2,
+"ini": "The strength of the block is the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 44,
+"h": "46b7a4677833",
+"sec": "3.2",
+"pag": 2,
+"ini": "Sample Ishida block Sample Tokugawa block Setup",
+"estado": "no_normativa",
+"motivo": "rótulos de figura"
+},
+{
+"id": 45,
+"h": "3cbc312647ef",
+"sec": "3.2",
+"pag": 2,
+"ini": "Cavalry symbol Gun symbol Some blocks represent",
+"estado": "no_normativa",
+"motivo": "rótulos de figura (la frase sobre líderes la cubre la siguiente)"
+},
+{
+"id": 46,
+"h": "b31cc50dce66",
+"sec": "3.2",
+"pag": 2,
+"ini": "These are marked with a nobori (banner).",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 47,
+"h": "74334d32a1b3",
+"sec": "3.2",
+"pag": 2,
+"ini": "Most nobori have a single dot, but",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 48,
+"h": "492037794a19",
+"sec": "3.2",
+"pag": 2,
+"ini": "Three dot Nobori Single dot Nobori Leader",
+"estado": "no_normativa",
+"motivo": "rótulos de figura"
+},
+{
+"id": 49,
+"h": "6a6e4fd79957",
+"sec": "3.3",
+"pag": 3,
+"ini": "Cards represent the allegiance of each player's",
+"estado": "no_normativa",
+"motivo": "texto de ambientación"
+},
+{
+"id": 50,
+"h": "9d9ce3e62ca3",
+"sec": "3.3",
+"pag": 3,
+"ini": "The greater the number of cards in",
+"estado": "no_normativa",
+"motivo": "texto de ambientación"
+},
+{
+"id": 51,
+"h": "05f079e9bcd5",
+"sec": "3.3",
+"pag": 3,
+"ini": "Cards are used to bid for Initiative",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 52,
+"h": "0ee1f2e1f6aa",
+"sec": "3.3",
+"pag": 3,
+"ini": "Swords indicate a Special Attack ability Daimyo's",
+"estado": "no_normativa",
+"motivo": "rótulos de figura"
+},
+{
+"id": 53,
+"h": "689f9539e02b",
+"sec": "3.3",
+"pag": 3,
+"ini": "When the game begins, shuffle both decks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 54,
+"h": "dfcefebd93df",
+"sec": "3.3",
+"pag": 3,
+"ini": "All discards and card plays are public",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 55,
+"h": "4c5be22a375f",
+"sec": "3.3",
+"pag": 3,
+"ini": "Discard piles cannot be examined by either",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 56,
+"h": "df66f04fe494",
+"sec": "3.3",
+"pag": 3,
+"ini": "When a card draw pile is expended",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 57,
+"h": "2d8902bc3f63",
+"sec": "3.4",
+"pag": 3,
+"ini": "Disks are units that can be destroyed",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 58,
+"h": "840032882b4c",
+"sec": "3.4",
+"pag": 3,
+"ini": "There are two disks in the game,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 59,
+"h": "a258c4990fc5",
+"sec": "3.4",
+"pag": 3,
+"ini": "Toyotomi Hideyori Sanada Masayuki (see 9.1) (see",
+"estado": "no_normativa",
+"motivo": "rótulos de figura"
+},
+{
+"id": 60,
+"h": "2086a4270c62",
+"sec": "3.4",
+"pag": 3,
+"ini": "Front side Back side Cubes: Black and",
+"estado": "no_normativa",
+"motivo": "rótulos de figura"
+},
+{
+"id": 61,
+"h": "c4a12e006262",
+"sec": "3.4",
+"pag": 3,
+"ini": "Cubes are also used to track Impact",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 62,
+"h": "fd9db991b6df",
+"sec": "3.4",
+"pag": 3,
+"ini": "Board: The board represents central Honshu, the",
+"estado": "no_normativa",
+"motivo": "descripción del tablero"
+},
+{
+"id": 63,
+"h": "96f78f5cfe62",
+"sec": "3.4",
+"pag": 3,
+"ini": "The board contains the map and the",
+"estado": "no_normativa",
+"motivo": "descripción del tablero"
+},
+{
+"id": 64,
+"h": "1dc872bc3952",
+"sec": "3.4",
+"pag": 3,
+"ini": "This daimyo's blocks may deploy into battle",
+"estado": "no_normativa",
+"motivo": "rótulos de figura"
+},
+{
+"id": 65,
+"h": "d01db8ab8c21",
+"sec": "4.1",
+"pag": 4,
+"ini": "A location is a place on the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 66,
+"h": "f82ee702d241",
+"sec": "4.1",
+"pag": 4,
+"ini": "It is represented by a circle, and",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 67,
+"h": "bb64ae19d2d0",
+"sec": "4.1",
+"pag": 4,
+"ini": "Any number of blocks may occupy a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 68,
+"h": "053eede0b963",
+"sec": "4.1",
+"pag": 4,
+"ini": "Blocks on the map begin and end",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 69,
+"h": "03f527ce0854",
+"sec": "4.2",
+"pag": 4,
+"ini": "Resource Locations are wealth-producing zones, popular trade",
+"estado": "no_normativa",
+"motivo": "texto de ambientación"
+},
+{
+"id": 70,
+"h": "42bc0c1d4412",
+"sec": "4.2",
+"pag": 4,
+"ini": "Together they loosely represent the infra structure",
+"estado": "no_normativa",
+"motivo": "texto de ambientación"
+},
+{
+"id": 71,
+"h": "6223e8428eff",
+"sec": "4.2",
+"pag": 4,
+"ini": "Resource Locations are red (regular locations are",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 72,
+"h": "1cb70f389780",
+"sec": "4.2",
+"pag": 4,
+"ini": "The last player to move a block",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 73,
+"h": "af4edf87fbd3",
+"sec": "4.2",
+"pag": 4,
+"ini": "Use a cube to indicate control.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 74,
+"h": "d365467745a1",
+"sec": "4.2",
+"pag": 4,
+"ini": "Until a Resource Location is first claimed,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 75,
+"h": "b172126ffdd6",
+"sec": "4.2",
+"pag": 4,
+"ini": "Resource Locations provide one victory point at",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 76,
+"h": "4ea82a6942b5",
+"sec": "4.3",
+"pag": 4,
+"ini": "Castles are attached to locations on the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 77,
+"h": "3b1607f70927",
+"sec": "4.3",
+"pag": 4,
+"ini": "Each castle has a natural alignment with",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 78,
+"h": "fa6f9c7e0daa",
+"sec": "4.3",
+"pag": 4,
+"ini": "Castles are controlled by a player if",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 79,
+"h": "46a542c31c27",
+"sec": "4.3",
+"pag": 4,
+"ini": "If neither player has blocks present, the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 80,
+"h": "8631e17c5302",
+"sec": "4.3",
+"pag": 4,
+"ini": "During a siege, the castle is controlled",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 81,
+"h": "0a6f3b97e219",
+"sec": "4.3",
+"pag": 4,
+"ini": "Whoever controls the most castles during the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 82,
+"h": "5cc576e36ba8",
+"sec": "4.3",
+"pag": 4,
+"ini": "Castles provide two victory points at the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 83,
+"h": "ca8ffd5cffc8",
+"sec": "4.4",
+"pag": 4,
+"ini": "Each player has a Recruitment Box.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 84,
+"h": "1671207b2470",
+"sec": "4.4",
+"pag": 4,
+"ini": "At the beginning of each week, new",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 85,
+"h": "7a5648a8822c",
+"sec": "4.4",
+"pag": 4,
+"ini": "During the week, players may Muster (7.2)",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 86,
+"h": "ae712d800082",
+"sec": "4.4",
+"pag": 4,
+"ini": "The Ishida player also has a Mōri",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 87,
+"h": "022c650d7b69",
+"sec": "4.5",
+"pag": 4,
+"ini": "Two Locations, Kyoto and Edo, are capitals.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 88,
+"h": "449428106ec2",
+"sec": "4.5",
+"pag": 4,
+"ini": "They begin the game affiliated with Ishida",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 89,
+"h": "d8705f594bb0",
+"sec": "4.5",
+"pag": 4,
+"ini": "Capitals are Resource Locations and provide a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 90,
+"h": "dbc998193d87",
+"sec": "4.5",
+"pag": 4,
+"ini": "The diagram above shows the starting setup.",
+"estado": "no_normativa",
+"motivo": "pie de figura"
+},
+{
+"id": 91,
+"h": "8c7283d08cac",
+"sec": "4.5",
+"pag": 4,
+"ini": "Randomly drawn blocks are depicted with a",
+"estado": "no_normativa",
+"motivo": "pie de figura"
+},
+{
+"id": 92,
+"h": "3ca17101903c",
+"sec": "5.1",
+"pag": 5,
+"ini": "Set the turn counter to Week 1.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 93,
+"h": "4e3a505d3821",
+"sec": "5.1",
+"pag": 5,
+"ini": "Shuffle the two decks separately.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 94,
+"h": "5b4cbe79d2ec",
+"sec": "5.1",
+"pag": 5,
+"ini": "Each player draws 5 cards from his",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 95,
+"h": "49ef3d88da21",
+"sec": "5.1",
+"pag": 5,
+"ini": "(This small starting hand represents the limited",
+"estado": "no_normativa",
+"motivo": "nota de diseño"
+},
+{
+"id": 96,
+"h": "968e14d03262",
+"sec": "5.1",
+"pag": 5,
+"ini": "Separate the blocks with setup symbols in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 97,
+"h": "2a5921ed96cd",
+"sec": "5.1",
+"pag": 5,
+"ini": "Place blocks on the map as described",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 98,
+"h": "9eb97dad9074",
+"sec": "5.1",
+"pag": 5,
+"ini": "All blocks are placed so that only",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 99,
+"h": "424fca9ed9f4",
+"sec": "5.1",
+"pag": 5,
+"ini": "Exception: The 5 blocks in the Mōri",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 100,
+"h": "f0dbd3c40bfe",
+"sec": "5.2.1",
+"pag": 5,
+"ini": "Place the blocks which have a setup",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 101,
+"h": "37aafe15c41d",
+"sec": "5.2.1",
+"pag": 5,
+"ini": "One block appears on the board for",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 102,
+"h": "b98eb2b44dc1",
+"sec": "5.2.1",
+"pag": 5,
+"ini": "Note that 5 Ishida blocks have symbols",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 103,
+"h": "0c7dbbde0625",
+"sec": "5.2.2",
+"pag": 5,
+"ini": "After placing the designated blocks, put the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 104,
+"h": "500df31324c3",
+"sec": "5.2.2",
+"pag": 5,
+"ini": "Then fill the locations that are indi",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 105,
+"h": "29b0f0cf1963",
+"sec": "5.2.2",
+"pag": 5,
+"ini": "These locations are designated on the board",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 106,
+"h": "613524cf4a94",
+"sec": "5.2.2",
+"pag": 5,
+"ini": "The number indicates the number of blocks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 107,
+"h": "8fd47c4ac9ff",
+"sec": "5.2.2",
+"pag": 5,
+"ini": "Before drawing these blocks from the bag,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 108,
+"h": "736b73a4a5c6",
+"sec": "5.2.3",
+"pag": 5,
+"ini": "Add the first wave of reinforcements.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 109,
+"h": "07fa2b171270",
+"sec": "5.2.3",
+"pag": 5,
+"ini": "Each side draws four blocks at random",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 110,
+"h": "be321de07e10",
+"sec": "6",
+"pag": 5,
+"ini": "The game is played in seven weeks,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 111,
+"h": "8c84d03e7cfd",
+"sec": "6",
+"pag": 5,
+"ini": "Each week of the game includes the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 112,
+"h": "cc3d23e60334",
+"sec": "6.1",
+"pag": 5,
+"ini": "Reinforcement Step (6.2) B.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 113,
+"h": "712cc4e08f30",
+"sec": "6.1",
+"pag": 5,
+"ini": "Turn Order Step (6.3) C.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 114,
+"h": "573b340cca14",
+"sec": "6.1",
+"pag": 5,
+"ini": "Turns A and B (6.4)",
+"estado": "no_normativa",
+"motivo": "pie de figura/rótulo"
+},
+{
+"id": 115,
+"h": "20d6e507263e",
+"sec": "6.2",
+"pag": 5,
+"ini": "Each player receives new cards and blocks,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 116,
+"h": "32c7c76f51bd",
+"sec": "6.2",
+"pag": 5,
+"ini": "Each player discards half (round down) of",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 117,
+"h": "73448fbd2112",
+"sec": "6.2",
+"pag": 5,
+"ini": "Example: if you have 7 cards you",
+"estado": "no_normativa",
+"motivo": "ejemplo de una frase"
+},
+{
+"id": 118,
+"h": "556434e764ae",
+"sec": "6.2",
+"pag": 5,
+"ini": "Each player draws 5 cards.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 119,
+"h": "d99ca43126e0",
+"sec": "6.2",
+"pag": 5,
+"ini": "The player who controls the most castles",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 120,
+"h": "436a4fb46725",
+"sec": "6.2",
+"pag": 5,
+"ini": "Each player draws at random from their",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 121,
+"h": "7d5d65ecd79a",
+"sec": "6.2",
+"pag": 5,
+"ini": "(Two blocks in weeks 2, 3, and",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 122,
+"h": "6c08daa168f8",
+"sec": "6.2",
+"pag": 5,
+"ini": "(In the case of a tie for",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 123,
+"h": "5d046683842d",
+"sec": "6.2",
+"pag": 5,
+"ini": "Place the blocks drawn in the player's",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 124,
+"h": "32cf32d6e719",
+"sec": "6.2",
+"pag": 5,
+"ini": "Skip the Reinforcement step on the first",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 125,
+"h": "5b1440e2b703",
+"sec": "6.3",
+"pag": 5,
+"ini": "Each player bids for turn order by",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 126,
+"h": "e17d8f0bf93e",
+"sec": "6.3",
+"pag": 5,
+"ini": "The player whose card has the higher",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 127,
+"h": "43f00b4a947e",
+"sec": "6.3",
+"pag": 5,
+"ini": "The winning player chooses who will move",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 128,
+"h": "38ba7b942f71",
+"sec": "6.3",
+"pag": 5,
+"ini": "Place the Turn Marker on the Turn",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 129,
+"h": "7628b4d70ce9",
+"sec": "6.3",
+"pag": 5,
+"ini": "Both players must discard the card they",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 130,
+"h": "96cdea744671",
+"sec": "6.4",
+"pag": 5,
+"ini": "Each Weekly Cycle consists of two turns—A",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 131,
+"h": "8b4c622eba86",
+"sec": "6.4",
+"pag": 5,
+"ini": "Each turn consists of the First Player",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 132,
+"h": "f157f7d8e70f",
+"sec": "6.4",
+"pag": 5,
+"ini": "When Turn \"A\" ends, move the Turn",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 133,
+"h": "335e05e12724",
+"sec": "6.4",
+"pag": 5,
+"ini": "The player who was first in the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 134,
+"h": "49d07aafa5cf",
+"sec": "6.4",
+"pag": 5,
+"ini": "After the \"B\" turn, advance the Turn",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 135,
+"h": "81e99fa62b4f",
+"sec": "6.4",
+"pag": 5,
+"ini": "After 7 weeks the game is over.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 136,
+"h": "1ab375954ad5",
+"sec": "6.4",
+"pag": 5,
+"ini": "First player Movement Phase b.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 137,
+"h": "bbeb0ef41d13",
+"sec": "6.4",
+"pag": 5,
+"ini": "First player Combat Phase c.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 138,
+"h": "314d1b5efc0f",
+"sec": "6.4",
+"pag": 5,
+"ini": "Second player Movement Phase d.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 139,
+"h": "efe1f8a52160",
+"sec": "6.4",
+"pag": 5,
+"ini": "Second player Combat Phase Turn B: e.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 140,
+"h": "9b28e4237ca0",
+"sec": "6.4",
+"pag": 5,
+"ini": "First player Movement Phase f.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 141,
+"h": "1c7d45443a7f",
+"sec": "6.4",
+"pag": 5,
+"ini": "First player Combat Phase g.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 142,
+"h": "d13ffa370b47",
+"sec": "6.4",
+"pag": 5,
+"ini": "Second player Movement Phase h.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 143,
+"h": "9d6ac06b66d9",
+"sec": "6.4",
+"pag": 5,
+"ini": "Second player Combat Phase Advance the Turn",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 144,
+"h": "ba5cf079d039",
+"sec": "6.4",
+"pag": 5,
+"ini": "If already on Week 7, the game",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 145,
+"h": "3f758a92e4a5",
+"sec": "7.1",
+"pag": 6,
+"ini": "During the Movement Phase a player may",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 146,
+"h": "1f0cd7b0eaa9",
+"sec": "7.1",
+"pag": 6,
+"ini": "A stack is all of the blocks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 147,
+"h": "3875ac8be189",
+"sec": "7.1",
+"pag": 6,
+"ini": "The number of stacks that can be",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 148,
+"h": "164f97b5349b",
+"sec": "7.1",
+"pag": 6,
+"ini": "Mustering and Overruns can also occur in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 149,
+"h": "a1552a26a75d",
+"sec": "7.1",
+"pag": 6,
+"ini": "BUYING MOVEMENT WITH CARDS: At the beginning",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 150,
+"h": "d74dbf9c8cbc",
+"sec": "7.1",
+"pag": 6,
+"ini": "0 cards—No Movement: No stacks may move.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 151,
+"h": "4e32c12d012d",
+"sec": "7.1",
+"pag": 6,
+"ini": "Any number of cards may be discarded",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 152,
+"h": "190d2ad2c681",
+"sec": "7.1",
+"pag": 6,
+"ini": "0 cards—Minimal Movement: One stack may move",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 153,
+"h": "83bdcf4d6f19",
+"sec": "7.1",
+"pag": 6,
+"ini": "1 card—Limited Movement: Three stacks may move.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 154,
+"h": "4bf87a4bb82c",
+"sec": "7.1",
+"pag": 6,
+"ini": "In lieu of one of the moves",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 155,
+"h": "32f25f21e507",
+"sec": "7.1",
+"pag": 6,
+"ini": "2 cards—Total Movement: Every friendly stack may",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 156,
+"h": "c8f79a2862f9",
+"sec": "7.1",
+"pag": 6,
+"ini": "The player then proceeds to make the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 157,
+"h": "c83801b3e12b",
+"sec": "7.2",
+"pag": 6,
+"ini": "Mustering is the act of placing blocks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 158,
+"h": "c738ee9d7706",
+"sec": "7.2",
+"pag": 6,
+"ini": "A player may Muster at most once",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 159,
+"h": "b99bd0d9fdac",
+"sec": "7.2",
+"pag": 6,
+"ini": "Un der Minimal or Limited Movement, Mustering",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 160,
+"h": "87a8f2956a3c",
+"sec": "7.2",
+"pag": 6,
+"ini": "Under Total Move ment, Mustering can occur",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 161,
+"h": "ecc4e29ac225",
+"sec": "7.2",
+"pag": 6,
+"ini": "Movement Restriction: Mustered blocks may not move",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 162,
+"h": "63d4be42d57b",
+"sec": "7.2",
+"pag": 6,
+"ini": "Where Blocks Arrive: Blocks can be Mustered",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 163,
+"h": "2002097195b5",
+"sec": "7.2",
+"pag": 6,
+"ini": "Recruitment locations are locations labeled with the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 164,
+"h": "221577e32d35",
+"sec": "7.2",
+"pag": 6,
+"ini": "Recruitment locations are color coded, black or",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 165,
+"h": "73715cafbf61",
+"sec": "7.2",
+"pag": 6,
+"ini": "Two Options: A player has two options",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 166,
+"h": "7083b4229fd6",
+"sec": "7.2",
+"pag": 6,
+"ini": "The player may bring any (or all)",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 167,
+"h": "71421622ed37",
+"sec": "7.2",
+"pag": 6,
+"ini": "These blocks must be displayed to your",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 168,
+"h": "3be2ecfa7d7e",
+"sec": "7.2",
+"pag": 6,
+"ini": "Alternatively, a player may Muster to any",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 169,
+"h": "418bd79f15e7",
+"sec": "7.2",
+"pag": 6,
+"ini": "In this case, the block need not",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 170,
+"h": "30659b0d213b",
+"sec": "7.2",
+"pag": 6,
+"ini": "Mustering Into Combat: Blocks can be Mustered",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 171,
+"h": "86925dce8211",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "The source of a move is a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 172,
+"h": "0944d592b736",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "From that location, any or all of",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 173,
+"h": "ed7873b89c2f",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "Blocks move along roads from one location",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 174,
+"h": "fe8e27fc4006",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "Blocks which begin the phase together need",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 175,
+"h": "ec3641dd7014",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "Some blocks may be moved from a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 176,
+"h": "3915c47dcdd9",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "A stack may drop off blocks as",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 177,
+"h": "e4cb074915c0",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "Movement must follow these restrictions:",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 178,
+"h": "2a9d0972aede",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "No block may be part of more",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 179,
+"h": "665fa0ff32fe",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "A stack must complete its movement before",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 180,
+"h": "8b5426f845f1",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "A stack may not pick up additional",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 181,
+"h": "5e9ce8132950",
+"sec": "7.3.1",
+"pag": 6,
+"ini": "No road segment may be traversed by",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 182,
+"h": "512ec65491a3",
+"sec": "7.3.2",
+"pag": 6,
+"ini": "Moving blocks must stop when they encounter",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 183,
+"h": "7721d5f2f414",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "The Base Movement Rate is one location",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 184,
+"h": "05c4b94479ef",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "This can be increased by one location",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 185,
+"h": "ca196ed741c9",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "If all three cases apply, a stack",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 186,
+"h": "60c0de19043f",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "That is the maximum a stack could",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 187,
+"h": "60a2dff10285",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "The three situations that can increase a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 188,
+"h": "404abe7e5f0f",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "Highways: Blocks that make their entire move",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 189,
+"h": "fbb6ce8ef803",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "Leadership: Blocks that begin the move in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 190,
+"h": "9ea945f73acb",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "Force marching.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 191,
+"h": "f80deab9047d",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "Blocks that force march may move +1",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 192,
+"h": "e65fa2ac5dd5",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "The active player may initiate a force",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 193,
+"h": "07c1a68132b4",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "A force march applies to a group",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 194,
+"h": "b2dbd99969e6",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "Only one force march can be in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 195,
+"h": "e78c19408748",
+"sec": "7.3.3",
+"pag": 6,
+"ini": "EXAMPLE: A stack that has Leadership, follows",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 196,
+"h": "1d19fb4edb41",
+"sec": "7.3.4",
+"pag": 6,
+"ini": "Leadership present at the origin of a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 197,
+"h": "c38edf6311b9",
+"sec": "7.3.4",
+"pag": 6,
+"ini": "Leadership can be a leader, a castle,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 198,
+"h": "1b33517ad181",
+"sec": "7.3.4",
+"pag": 6,
+"ini": "If a player uses a leader for",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 199,
+"h": "87379828bb5f",
+"sec": "7.3.4",
+"pag": 6,
+"ini": "(It is not necessary that any of",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 200,
+"h": "d3098af9e1dc",
+"sec": "7.3.4",
+"pag": 6,
+"ini": "If a capital is used, it must",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 201,
+"h": "8414da4cbd84",
+"sec": "7.3.5",
+"pag": 7,
+"ini": "Large forces move more slowly than small",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 202,
+"h": "a27b7fb8d49e",
+"sec": "7.3.5",
+"pag": 7,
+"ini": "For every multiple of four blocks beyond",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 203,
+"h": "7a45034e7ef0",
+"sec": "7.3.5",
+"pag": 7,
+"ini": "Thus, movement capacity is decreased (–1) at",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 204,
+"h": "d6695c243661",
+"sec": "7.3.5",
+"pag": 7,
+"ini": "To each block's movement capacity, apply a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 205,
+"h": "87f25cb74ad7",
+"sec": "7.3.6",
+"pag": 7,
+"ini": "The following chart summarizes movement and movement",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 206,
+"h": "700672d8c73c",
+"sec": "7.4.1",
+"pag": 7,
+"ini": "Overruns occur when a large force overwhelms",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 207,
+"h": "f6f8f2d2fc3f",
+"sec": "7.4.1",
+"pag": 7,
+"ini": "An Overrun can occur during Movement or",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 208,
+"h": "099cf9831e7b",
+"sec": "7.4.1",
+"pag": 7,
+"ini": "Overruns can also be caused by retreating",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 209,
+"h": "b4bcc04c0a33",
+"sec": "7.4.1",
+"pag": 7,
+"ini": "In order to Overrun an enemy force,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 210,
+"h": "7cdd0909ae8f",
+"sec": "7.4.1",
+"pag": 7,
+"ini": "The strength of each block has no",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 211,
+"h": "43807dfe40c4",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "Overruns are resolved immediately.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 212,
+"h": "81468761bdfd",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "(This applies regardless of whether combat has",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 213,
+"h": "5ef3c69bd921",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "If an Overrun occurs during a move,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 214,
+"h": "d0bf03173d8f",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "Forces already committed to battle in a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 215,
+"h": "d666eaf0e5b5",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "EXAMPLE: The defender has one block in",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 216,
+"h": "5f465ec0a4c4",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "The Active Player moves one stack consisting",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 217,
+"h": "91b7bf7f1688",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "He then moves another stack with two",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 218,
+"h": "250766c7ffb3",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "At that moment the Overrun occurs, the",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 219,
+"h": "f3d989c6ac7e",
+"sec": "7.4.2",
+"pag": 7,
+"ini": "The first stack contributed to the Overrun,",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 220,
+"h": "ec0ae948b123",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "Enemy units who control a castle cannot",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 221,
+"h": "0cc9e5d8f4c4",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "Furthermore, forces within a castle automatically lend",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 222,
+"h": "7bc0164761d6",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "EXAMPLE OF MOVEMENT The Ishida player (gold",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 223,
+"h": "3299955c5648",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "This allows him one Muster action which",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 224,
+"h": "6464d1c6fa38",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "He can muster one block of any",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 225,
+"h": "f648da0eba56",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "He cannot do both.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 226,
+"h": "add85f8bd787",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "The blocks mustered may not take part",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 227,
+"h": "5b562e994597",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "His other moves are depicted in the",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 228,
+"h": "be1630242773",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "For this example, no cards will be",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 229,
+"h": "05a2a42787c5",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "First he activates the location marked \"A\"",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 230,
+"h": "69dd641a407c",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "Since this space contains a friendly controlled",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 231,
+"h": "e45f57ae5a37",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "He sends all five blocks down the",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 232,
+"h": "cf63bde851d2",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "It can move two spaces (1 for",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 233,
+"h": "e6a828a3b3cb",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "Note that if one block is left",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 234,
+"h": "cea70bb6b156",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "Next he moves stack B.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 235,
+"h": "26ddf182a9f0",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "Since stack A has used the highway",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 236,
+"h": "599ba9202ab3",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "(No road segment may be used twice",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 237,
+"h": "bfeb3205185b",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "The move has to end in Kyoto",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 238,
+"h": "e42f332b1077",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "He decides to end the move in",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 239,
+"h": "092da6c189af",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "The single leaderless block at C can",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 240,
+"h": "4e58c8cff567",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "The stack at D can move two",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 241,
+"h": "a4c01e75a374",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "Stack E has the Leadership Bonus, but",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 242,
+"h": "a226583439e1",
+"sec": "7.4.3",
+"pag": 7,
+"ini": "It can move two spaces.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 243,
+"h": "ecaed8584352",
+"sec": "8.1",
+"pag": 8,
+"ini": "Combat occurs after all movement.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 244,
+"h": "9b290b1878ad",
+"sec": "8.1",
+"pag": 8,
+"ini": "Combat must be declared in every location",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 245,
+"h": "b0dfe7366573",
+"sec": "8.1",
+"pag": 8,
+"ini": "These declarations are made one at a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 246,
+"h": "521352c4b768",
+"sec": "8.1",
+"pag": 8,
+"ini": "Combat will be a battle or a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 247,
+"h": "31e91181b152",
+"sec": "8.1",
+"pag": 8,
+"ini": "After combat is resolved in a location,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 248,
+"h": "6dc9bb0c0fa3",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "Combat is resolved as a battle if",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 249,
+"h": "73c1240a2d1b",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "Deployments (8.2.2) produce Impact (8.3).",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 250,
+"h": "ce5524433f6a",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "The side with the higher Impact is",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 251,
+"h": "10e61b129fee",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "All blocks involved in a battle remain",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 252,
+"h": "53d498cf754d",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "After the battle is concluded, revealed blocks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 253,
+"h": "9e84560b669f",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "The Active Player (the attacker) starts the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 254,
+"h": "156b0de99328",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "Next the defender can respond (see Initiative",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 255,
+"h": "b2a9f80bdc80",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "When the battle stops, the side which",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 256,
+"h": "7fd8cfa3b4a6",
+"sec": "8.2.1",
+"pag": 8,
+"ini": "A tie in Impact favors the defender.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 257,
+"h": "d1e56f4cc609",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "Cards are used to deploy blocks into",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 258,
+"h": "f03340dc2aad",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "Each card can deploy one block (8.4.2).",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 259,
+"h": "e8b09c51d742",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "The card used to deploy a block",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 260,
+"h": "ebde66995e57",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "Cards and blocks with different mon cannot",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 261,
+"h": "ddb7387b8302",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "Exception: Cards of all daimyo designations may",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 262,
+"h": "40651fa7b149",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "As a re minder, these blocks both",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 263,
+"h": "289bc4abde67",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "No card may be played, nor block",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 264,
+"h": "671bdcf9b40e",
+"sec": "8.2.2",
+"pag": 8,
+"ini": "Ishida block Ii block",
+"estado": "no_normativa",
+"motivo": "rótulos de figura"
+},
+{
+"id": 265,
+"h": "af89de57e383",
+"sec": "8.2.3",
+"pag": 8,
+"ini": "The active player plays a card face",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 266,
+"h": "9ae1356af086",
+"sec": "8.2.3",
+"pag": 8,
+"ini": "The block is indicated by placing it",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 267,
+"h": "e26a96cb83f4",
+"sec": "8.2.3",
+"pag": 8,
+"ini": "The card is placed face up on",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 268,
+"h": "bdba07ab19b1",
+"sec": "8.2.3",
+"pag": 8,
+"ini": "The player counts the Impact of the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 269,
+"h": "73372939f3a1",
+"sec": "8.2.4",
+"pag": 8,
+"ini": "A leader block deploys without playing a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 270,
+"h": "19b99639f917",
+"sec": "8.2.4",
+"pag": 8,
+"ini": "Leaders who deploy without a card are",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 271,
+"h": "0ec3e2d6c586",
+"sec": "8.2.4",
+"pag": 8,
+"ini": "Note: You can keep deploying leaders without",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 272,
+"h": "41978285d0ac",
+"sec": "8.3.1",
+"pag": 8,
+"ini": "Effectiveness in combat is measured in Impact.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 273,
+"h": "2e45b4df9a12",
+"sec": "8.3.1",
+"pag": 8,
+"ini": "Impact is recorded on the Impact Track",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 274,
+"h": "d6f57e6d6b7b",
+"sec": "8.3.1",
+"pag": 8,
+"ini": "Each side tracks their cu mulative Impact",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 275,
+"h": "905dc5d58575",
+"sec": "8.3.2",
+"pag": 8,
+"ini": "The base Impact of a deployment is",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 276,
+"h": "ff6072aae352",
+"sec": "8.3.2",
+"pag": 8,
+"ini": "This can be from one to four.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 277,
+"h": "2902f58ba0ab",
+"sec": "8.3.3",
+"pag": 8,
+"ini": "Add one point of Impact for each",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 278,
+"h": "559c78e1b7e3",
+"sec": "8.3.3",
+"pag": 8,
+"ini": "EXAMPLE: A player would score four Impact",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 279,
+"h": "9c90c300ad7e",
+"sec": "8.4.1",
+"pag": 8,
+"ini": "Cards with a sword in the corner",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 280,
+"h": "580dbb0ae959",
+"sec": "8.4.1",
+"pag": 8,
+"ini": "When used to deploy a block with",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 281,
+"h": "a068df349f81",
+"sec": "8.4.1",
+"pag": 8,
+"ini": "In a cavalry or gun attack, add",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 282,
+"h": "e075e1001d9c",
+"sec": "8.4.1",
+"pag": 8,
+"ini": "If a cavalry or gun block is",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 283,
+"h": "40c9163dfc58",
+"sec": "8.4.2",
+"pag": 8,
+"ini": "Double cards feature two identical mon in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 284,
+"h": "79dbed146458",
+"sec": "8.4.2",
+"pag": 8,
+"ini": "Double cards allow the deployment of one",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 285,
+"h": "34241872e074",
+"sec": "8.4.2",
+"pag": 8,
+"ini": "The blocks are deployed one after the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 286,
+"h": "68438a22c78d",
+"sec": "8.4.2",
+"pag": 8,
+"ini": "(The second block can thus gain a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 287,
+"h": "555b5bafbddd",
+"sec": "8.4.2",
+"pag": 8,
+"ini": "A double card used to deploy a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 288,
+"h": "6675bd162017",
+"sec": "8.5",
+"pag": 8,
+"ini": "Initiative rests with whichever side is losing",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 289,
+"h": "9901b84edf25",
+"sec": "8.5",
+"pag": 8,
+"ini": "That player has the opportunity to deploy",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 290,
+"h": "cbbfd15c08ff",
+"sec": "8.5",
+"pag": 8,
+"ini": "Once he does take the lead, initiative",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 291,
+"h": "4cd2062ca399",
+"sec": "8.5",
+"pag": 8,
+"ini": "Since ties favor the defender, the defender",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 292,
+"h": "ff1fd58e3396",
+"sec": "8.5",
+"pag": 8,
+"ini": "Initiative is passed back and forth between",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 293,
+"h": "e3a634a28407",
+"sec": "8.5",
+"pag": 8,
+"ini": "When that happens initiative shifts permanently to",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 294,
+"h": "89428c9713b4",
+"sec": "8.5",
+"pag": 8,
+"ini": "When that player also declares he is",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 295,
+"h": "9237e2c01881",
+"sec": "8.5",
+"pag": 8,
+"ini": "Once a player declares he is finished",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 296,
+"h": "c0a740ddf7de",
+"sec": "8.5",
+"pag": 8,
+"ini": "He may still play Loyalty Challenge cards",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 297,
+"h": "ab0ee674908c",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "Loyalty Challenge cards are marked with a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 298,
+"h": "86703ce01792",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "They are played out of turn, immediately",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 299,
+"h": "136c937dc2de",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "If the deploying player can show from",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 300,
+"h": "ff6a46f961f3",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "The card shown to refute a Loyalty",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 301,
+"h": "00d4b6f68a40",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "(The Loyalty Challenge card remains played.) If",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 302,
+"h": "09e2e8cf417f",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "Move the block to the challenger's side",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 303,
+"h": "e0774b4eec66",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "Count Impact for the block on the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 304,
+"h": "1c315b010aa7",
+"sec": "8.6.1",
+"pag": 9,
+"ini": "When the battle ends, they revert to",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 305,
+"h": "027304ac4f15",
+"sec": "8.6.2",
+"pag": 9,
+"ini": "Blocks which switch sides do not execute",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 306,
+"h": "756f6f4bb948",
+"sec": "8.6.3",
+"pag": 9,
+"ini": "A Loyalty Challenge card may be used",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 307,
+"h": "2cd7796b14a2",
+"sec": "8.6.3",
+"pag": 9,
+"ini": "Only one additional card must be displayed",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 308,
+"h": "45ce3a9f598d",
+"sec": "8.6.3",
+"pag": 9,
+"ini": "If the challenge is suc cessful, both",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 309,
+"h": "583004e9c8e5",
+"sec": "8.6.3",
+"pag": 9,
+"ini": "The Impact bonus (+1 Impact for matching",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 310,
+"h": "5e3961a5433c",
+"sec": "8.7.1",
+"pag": 9,
+"ini": "After a battle, both sides take losses",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 311,
+"h": "aa5eb639f718",
+"sec": "8.7.1",
+"pag": 9,
+"ini": "Both sides lose one block for every",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 312,
+"h": "f21e156d3c16",
+"sec": "8.7.1",
+"pag": 9,
+"ini": "The losing side in a battle loses",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 313,
+"h": "34af09a856cd",
+"sec": "8.7.1",
+"pag": 9,
+"ini": "EXAMPLE: A player wins the battle and",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 314,
+"h": "8114e153312c",
+"sec": "8.7.1",
+"pag": 9,
+"ini": "His opponent, who lost the battle, had",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 315,
+"h": "f6e3d0f1bba0",
+"sec": "8.7.1",
+"pag": 9,
+"ini": "NOTE: Retreating forces are not overrun prior",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 316,
+"h": "7aa2765e5aad",
+"sec": "8.7.2",
+"pag": 9,
+"ini": "The attacker suffers damage first, then the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 317,
+"h": "1a9418fe713f",
+"sec": "8.7.2",
+"pag": 9,
+"ini": "Players select which of their own blocks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 318,
+"h": "56047924eec8",
+"sec": "8.7.2",
+"pag": 9,
+"ini": "First must be selected any blocks which",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 319,
+"h": "9f3c95f6327b",
+"sec": "8.7.2",
+"pag": 9,
+"ini": "The identity of the lost blocks is",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 320,
+"h": "488a71ab7ed8",
+"sec": "8.7.3",
+"pag": 9,
+"ini": "Blocks lost in combat are removed from",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 321,
+"h": "bab3aebb2cad",
+"sec": "8.7.3",
+"pag": 9,
+"ini": "Keep defeated blocks on the side of",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 322,
+"h": "3a803b0cadf5",
+"sec": "8.8.1",
+"pag": 9,
+"ini": "The loser must retreat their remaining force",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 323,
+"h": "6123c34eae59",
+"sec": "8.8.1",
+"pag": 9,
+"ini": "There is no limit to the size",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 324,
+"h": "f63fc23a1b05",
+"sec": "8.8.2",
+"pag": 9,
+"ini": "The attacker must retreat to a location",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 325,
+"h": "466ba3c3127a",
+"sec": "8.8.2",
+"pag": 9,
+"ini": "The attacker can never retreat to the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 326,
+"h": "b4fb9c5f6455",
+"sec": "8.8.3",
+"pag": 9,
+"ini": "The defender retreats, if possible, to a",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 327,
+"h": "461243fadc21",
+"sec": "8.8.3",
+"pag": 9,
+"ini": "If there is no such location, the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 328,
+"h": "5b7fc99daa3d",
+"sec": "8.8.4",
+"pag": 9,
+"ini": "A castle can harbor retreating units, if",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 329,
+"h": "556664dc22ba",
+"sec": "8.8.4",
+"pag": 9,
+"ini": "A castle is a valid retreat destination",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 330,
+"h": "d1f87db55ccb",
+"sec": "8.8.4",
+"pag": 9,
+"ini": "If a castle is a valid retreat",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 331,
+"h": "7a869a88bc11",
+"sec": "8.8.4",
+"pag": 9,
+"ini": "If there are more blocks remaining, these",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 332,
+"h": "80c1961a8ada",
+"sec": "8.8.5",
+"pag": 9,
+"ini": "It is possible for a retreat to",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 333,
+"h": "5db989ff0628",
+"sec": "8.8.5",
+"pag": 9,
+"ini": "If so, execute that battle immediately and",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 334,
+"h": "cf02a299bdd3",
+"sec": "8.8.5",
+"pag": 9,
+"ini": "The retreating blocks are the attacker for",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 335,
+"h": "6d082fa75a10",
+"sec": "8.8.5",
+"pag": 9,
+"ini": "If the retreating force enters an existing",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 336,
+"h": "23924d07964a",
+"sec": "8.8.5",
+"pag": 9,
+"ini": "It is possible for a retreating force",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 337,
+"h": "50caeb191352",
+"sec": "8.8.5",
+"pag": 9,
+"ini": "This would in effect change the siege",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 338,
+"h": "902ff83de82b",
+"sec": "8.9.1",
+"pag": 10,
+"ini": "When combat occurs in a location with",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 339,
+"h": "5cbde0c7139f",
+"sec": "8.9.1",
+"pag": 10,
+"ini": "If so, the combat becomes a siege.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 340,
+"h": "c92d248ed5b4",
+"sec": "8.9.1",
+"pag": 10,
+"ini": "For a force to remain inside the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 341,
+"h": "6c2d18be5947",
+"sec": "8.9.1",
+"pag": 10,
+"ini": "(Disks do not count toward this limit.)",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 342,
+"h": "c5fe4a09f602",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "Blocks can be inside or outside of",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 343,
+"h": "970d5fdf5a98",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "The number of blocks that can fit",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 344,
+"h": "a7a318198d97",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "When combat is des ignated, and not",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 345,
+"h": "2cd9dd26de1f",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "If outside—a battle occurs; if inside—a siege.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 346,
+"h": "3ae9c098eda8",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "A force consisting of more than two",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 347,
+"h": "00aa994f494e",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "No blocks can remain inside if some",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 348,
+"h": "0763b580fad7",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "A force may elect to fight outside",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 349,
+"h": "d12c978b9eeb",
+"sec": "8.9.2",
+"pag": 10,
+"ini": "If the active player owns the castle",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 350,
+"h": "6d2ee4ef054a",
+"sec": "8.9.3",
+"pag": 10,
+"ini": "Disks are always considered inside the castle,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 351,
+"h": "707cd815704b",
+"sec": "8.9.3",
+"pag": 10,
+"ini": "Disks do not count against the two",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 352,
+"h": "2d8902bc3f63",
+"sec": "8.9.3",
+"pag": 10,
+"ini": "Disks are units that can be destroyed",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 353,
+"h": "2f87c74bdf19",
+"sec": "8.9.3",
+"pag": 10,
+"ini": "Only the results of a siege can",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 354,
+"h": "190dc08603b6",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "The attacking player holds the Initiative throughout",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 355,
+"h": "8192afd3d3fe",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "The defending player plays no cards during",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 356,
+"h": "f9fdbe2f1fe7",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "Follow this procedure for each Siege Combat:",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 357,
+"h": "31eebcf34752",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "The attacker deploys (8.2.3) as many blocks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 358,
+"h": "2c3c62d1a9ba",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "When the attacker is finished, damage is",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 359,
+"h": "8ceb8e45163a",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "No damage is inflicted on the attacking",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 360,
+"h": "703a73cd8558",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "One defending block or disk is lost",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 361,
+"h": "f6f03fa69403",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "The defender chooses which block(s) or disk",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 362,
+"h": "210a172e797e",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "The identity of those is made public.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 363,
+"h": "85230afe3baf",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "If all blocks and disks inside the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 364,
+"h": "55bdec8723e0",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "If all the defender's blocks and disk",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 365,
+"h": "464c9705b422",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "When this happens, the side that owns",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 366,
+"h": "7f1dd6d5187e",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "The side that does not own the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 367,
+"h": "fc20c068a3f2",
+"sec": "8.9.4",
+"pag": 10,
+"ini": "The defending player then draws one card",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 368,
+"h": "7dce2661d17c",
+"sec": "8.9.5",
+"pag": 10,
+"ini": "Siege Combat has the following restrictions:",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 369,
+"h": "5eca13ea5bb0",
+"sec": "8.9.5",
+"pag": 10,
+"ini": "No gun or cavalry Special Attacks may",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 370,
+"h": "9622feb21ad8",
+"sec": "8.9.5",
+"pag": 10,
+"ini": "Loyalty Challenge cards cannot be played by",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 371,
+"h": "fad3d10b5b6b",
+"sec": "8.9.6",
+"pag": 10,
+"ini": "Besieged blocks may not be moved out",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 372,
+"h": "47847a2633e4",
+"sec": "8.9.6",
+"pag": 10,
+"ini": "Blocks that are part of a besieging",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 373,
+"h": "5f3d2f1542f3",
+"sec": "8.9.6",
+"pag": 10,
+"ini": "If other blocks enter the location containing",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 374,
+"h": "db766b8d5907",
+"sec": "8.9.6",
+"pag": 10,
+"ini": "Any battle that occurs in any location",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 375,
+"h": "a25e3b3b9b9a",
+"sec": "8.10",
+"pag": 10,
+"ini": "Card replenishment occurs immediately after a battle,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 376,
+"h": "9d887a815446",
+"sec": "8.10",
+"pag": 10,
+"ini": "After each battle or siege both sides",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 377,
+"h": "d5d84f593e75",
+"sec": "8.10",
+"pag": 10,
+"ini": "Both sides also draw after a battle,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 378,
+"h": "a0afc2da3ae2",
+"sec": "8.10",
+"pag": 10,
+"ini": "After a siege, the defending player draws",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 379,
+"h": "e5ccf3a4a58a",
+"sec": "8.10",
+"pag": 10,
+"ini": "A card is not drawn for losing",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 380,
+"h": "61b8ffec4706",
+"sec": "8.10",
+"pag": 10,
+"ini": "EXAMPLE OF COMBAT In this example seven",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 381,
+"h": "0f06f21b07dd",
+"sec": "8.10",
+"pag": 10,
+"ini": "At this point neither player knows the",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 382,
+"h": "65abaf4cac05",
+"sec": "8.10",
+"pag": 10,
+"ini": "Since Ishida is the attacker he must",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 383,
+"h": "e0d0505b79e0",
+"sec": "8.10",
+"pag": 10,
+"ini": "His first deployment is the M-ori Leader",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 384,
+"h": "0e5c9adc038c",
+"sec": "8.10",
+"pag": 10,
+"ini": "The single mon on the block gives",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 385,
+"h": "54d7ca982341",
+"sec": "8.10",
+"pag": 10,
+"ini": "Since Ishida now leads in Impact the",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 386,
+"h": "ca2aa2ca3c5f",
+"sec": "8.10",
+"pag": 10,
+"ini": "He plays his Maeda cavalry block with",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 387,
+"h": "49b6dbb48058",
+"sec": "8.10",
+"pag": 10,
+"ini": "Initiative now changes to Ishida.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 388,
+"h": "0a51a0ec8c23",
+"sec": "8.10",
+"pag": 10,
+"ini": "The total Impact count is currently 1",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 389,
+"h": "0d36e698b201",
+"sec": "8.10",
+"pag": 10,
+"ini": "Ishida plays a double Ukita card that",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 390,
+"h": "81eafc9ff5a2",
+"sec": "8.10",
+"pag": 10,
+"ini": "The first block earns 2 Impact and",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 391,
+"h": "cbabb78b5620",
+"sec": "8.10",
+"pag": 10,
+"ini": "Ishida's total Impact is now 6.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 392,
+"h": "0888901efa60",
+"sec": "8.10",
+"pag": 10,
+"ini": "Tokogawa counters by deploying a 3-mon Tokugawa",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 393,
+"h": "3809c71d08a5",
+"sec": "8.10",
+"pag": 10,
+"ini": "His Impact is now 6, which ties",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 394,
+"h": "b28847ff8431",
+"sec": "8.10",
+"pag": 10,
+"ini": "Since defenders win ties, 6 is enough",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 395,
+"h": "e6abc4124588",
+"sec": "8.10",
+"pag": 10,
+"ini": "The initiative now changes to Ishida.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 396,
+"h": "712770534ea7",
+"sec": "8.10",
+"pag": 10,
+"ini": "Ishida deploys an Uesugi block with an",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 397,
+"h": "36ceba7ca773",
+"sec": "8.10",
+"pag": 10,
+"ini": "The gun on the block cannot be",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 398,
+"h": "d31dfc389cc6",
+"sec": "8.10",
+"pag": 10,
+"ini": "Tokugawa plays a 1-mon Tokugawa block with",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 399,
+"h": "4c852c9cfa0b",
+"sec": "8.10",
+"pag": 10,
+"ini": "He earns an additional point for the",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 400,
+"h": "5bec1f6f26b9",
+"sec": "8.10",
+"pag": 10,
+"ini": "The Impact score is now 7 to",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 401,
+"h": "36255bb92edb",
+"sec": "8.10",
+"pag": 10,
+"ini": "Ishida now deploys his M-ori gun block",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 402,
+"h": "ceaf3d65232f",
+"sec": "8.10",
+"pag": 10,
+"ini": "The Impact of this card is 6",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 403,
+"h": "066153cabc8d",
+"sec": "8.10",
+"pag": 10,
+"ini": "The score is now 13 to 8.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 404,
+"h": "a421a9411b66",
+"sec": "8.10",
+"pag": 10,
+"ini": "Tokugawa deploys a 3-mon Tokugawa block with",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 405,
+"h": "6f45d19526d8",
+"sec": "8.10",
+"pag": 10,
+"ini": "The Impact is 5 (3 for the",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 406,
+"h": "32656bf7ee2f",
+"sec": "8.10",
+"pag": 10,
+"ini": "The current score is 13 to 13",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 407,
+"h": "6f8e21b5342b",
+"sec": "8.10",
+"pag": 10,
+"ini": "Ishida has two blocks and two cards",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 408,
+"h": "8a2ead2e8a95",
+"sec": "8.10",
+"pag": 10,
+"ini": "Ishida declares that he is finished with",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 409,
+"h": "b57b60f7dbad",
+"sec": "8.10",
+"pag": 10,
+"ini": "Tokugawa similarly declines to deploy, because he",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 410,
+"h": "7b653da21401",
+"sec": "8.10",
+"pag": 10,
+"ini": "Since neither player can deploy any more",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 411,
+"h": "65c5bb9bcdde",
+"sec": "8.10",
+"pag": 10,
+"ini": "Each side loses one block for Impact",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 412,
+"h": "deb94363985f",
+"sec": "8.10",
+"pag": 10,
+"ini": "Ishida must retreat from the location.",
+"estado": "no_normativa",
+"motivo": "ejemplo del reglamento"
+},
+{
+"id": 413,
+"h": "bd2795a4b0a0",
+"sec": "9.1",
+"pag": 12,
+"ini": "Toyotomi Hideyori was the son of Toyotomi",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 414,
+"h": "e0cfdba13cbc",
+"sec": "9.1",
+"pag": 12,
+"ini": "He was 7 years old when the",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 415,
+"h": "006c7b21f89c",
+"sec": "9.1",
+"pag": 12,
+"ini": "The Toyotomi Hideyori disk is placed at",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 416,
+"h": "32fb01a224d2",
+"sec": "9.1",
+"pag": 12,
+"ini": "If it is destroyed, the regent is",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 417,
+"h": "a26f6044fede",
+"sec": "9.1",
+"pag": 12,
+"ini": "As such, it is the last unit",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 418,
+"h": "ba236ff149c1",
+"sec": "9.2",
+"pag": 12,
+"ini": "Sanada Masayuki defended Ueda castle with tenac",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 419,
+"h": "a57521a7d457",
+"sec": "9.2",
+"pag": 12,
+"ini": "As a result of the prolonged siege,",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 420,
+"h": "47696e164705",
+"sec": "9.2",
+"pag": 12,
+"ini": "A disk (labeled with the Sanada mon)",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 421,
+"h": "7e43f9cd2bf0",
+"sec": "9.2",
+"pag": 12,
+"ini": "It represents the cunning of Sanada Masayuki.",
+"estado": "no_normativa",
+"motivo": "nota de diseño"
+},
+{
+"id": 422,
+"h": "b1539484d3ae",
+"sec": "9.2",
+"pag": 12,
+"ini": "Any loss inflicted on Ueda castle in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 423,
+"h": "011fef0082cf",
+"sec": "9.3",
+"pag": 12,
+"ini": "M-ori Terumoto was the most powerful daimyo",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 424,
+"h": "db7da7f4f327",
+"sec": "9.3",
+"pag": 12,
+"ini": "Ishida feared being overshadowed and left M-ori",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 425,
+"h": "5dd9d3369e86",
+"sec": "9.3",
+"pag": 12,
+"ini": "Some M-ori forces remained in Osaka with",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 426,
+"h": "2a5d0b02dde9",
+"sec": "9.3",
+"pag": 12,
+"ini": "Those that traveled felt their dignity insulted",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 427,
+"h": "e5312a3f292e",
+"sec": "9.3",
+"pag": 12,
+"ini": "M-ori forces declined to participate in the",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 428,
+"h": "02c3dde9284c",
+"sec": "9.3",
+"pag": 12,
+"ini": "Had M-ori Terumoto been made the active",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 429,
+"h": "ddb8c1b0ddb6",
+"sec": "9.3",
+"pag": 12,
+"ini": "The Ishida player can bring these blocks",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 430,
+"h": "575de5e8a3d6",
+"sec": "9.3",
+"pag": 12,
+"ini": "For each card sacrificed (dis carded) during",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 431,
+"h": "22ae7abfe495",
+"sec": "9.3",
+"pag": 12,
+"ini": "The last block brought on is always",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 432,
+"h": "6709089b5ee9",
+"sec": "9.3",
+"pag": 12,
+"ini": "No blocks are ever added to the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 433,
+"h": "a04ad91f3d84",
+"sec": "9.3",
+"pag": 12,
+"ini": "These blocks cannot move on the same",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 434,
+"h": "e3a0285ba0fc",
+"sec": "9.3",
+"pag": 12,
+"ini": "If Osaka is attacked by Tokugawa forces,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 435,
+"h": "342376f82174",
+"sec": "9.4",
+"pag": 12,
+"ini": "Ii Naomasa and his warriors, known as",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 436,
+"h": "190a4745342e",
+"sec": "9.4",
+"pag": 12,
+"ini": "They were first to storm the field",
+"estado": "no_normativa",
+"motivo": "historia"
+},
+{
+"id": 437,
+"h": "7bde05170ddc",
+"sec": "9.4",
+"pag": 12,
+"ini": "The Ii clan has a single block,",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 438,
+"h": "783b07cb32b3",
+"sec": "9.4",
+"pag": 12,
+"ini": "It is the only 4-mon block in",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 439,
+"h": "fd7442851574",
+"sec": "9.4",
+"pag": 12,
+"ini": "It begins the game with Fukushima's forces",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 440,
+"h": "d2d8b75b36ba",
+"sec": "9.4",
+"pag": 12,
+"ini": "There are no Ii cards.",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 441,
+"h": "1a20e5f9bc41",
+"sec": "9.4",
+"pag": 12,
+"ini": "The Ii block deploys in battle with",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 442,
+"h": "e6f90464e144",
+"sec": "9.5",
+"pag": 12,
+"ini": "The Tokugawa player wins instantly if the",
+"estado": "normativa",
+"motivo": ""
+},
+{
+"id": 443,
+"h": "32b468707e10",
+"sec": "9.5",
+"pag": 12,
+"ini": "In combat, this block may be deployed",
+"estado": "normativa",
+"motivo": ""
+}
+]
+}

@@ -15,7 +15,7 @@ const ANY = b => b.clan === 'Ishida' || b.kind === 'ii';
 
 function mk() {
   const n = {}, bad = [], ex = {};
-  const ok = (id, c, m) => { n[id] = (n[id] || 0) + 1; if (!c) { bad.push(id); (ex[id] = ex[id] || []).push(m); } };
+  const ok = (id, c, m) => { require('./indice/reg.js').rec('oracle_options',id,!!c); n[id] = (n[id] || 0) + 1; if (!c) { bad.push(id); (ex[id] = ex[id] || []).push(m); } };
   let T = { k: -1 };                       // estado del turno propio
   let mvSide = 0, mv = false, pend = null, bt = null, lastReq = null, expLC = null;
   const newTurn = () => { T = { k: T.k + 1, arr: {}, lvl: null }; newPhase(); };
@@ -32,9 +32,7 @@ function mk() {
     const en = own(g, loc, 1 - s).length, enD = units(g, loc, 1 - s) - en;
     if (en + enD === 0) return true;
     if (own(g, loc, s).length > 0) return true;
-    if (en === 0) return false;
-    if (L[loc].castle !== undefined && g.holder[loc] === 1 - s) return false;
-    return k >= 4 * en;
+    return false;   // FAQ muster-overrun / muster-into-enemy-held-recruitment: un reclutamiento no inicia combate ni arrollamiento
   };
   const musterSet = (g, s) => {
     const box = g.rec[s].map(i => g.blocks[i]), out = [];

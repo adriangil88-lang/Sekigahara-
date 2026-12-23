@@ -18,7 +18,7 @@ const MORI_LEADER = B.find(b => b.setup === 'mori' && b.kind === 'leader').id;
 function check2(g) {
   let wkPrev = 0;
   const ev = g.events, bad = [], n = {};
-  const ok = (id, c, m, e) => { n[id] = (n[id] || 0) + 1; if (!c) bad.push(id + ': ' + m + ' @seq ' + (e && e.seq)); };
+  const ok = (id, c, m, e) => { require('./indice/reg.js').rec('oracle_world',id,!!c); n[id] = (n[id] || 0) + 1; if (!c) bad.push(id + ': ' + m + ' @seq ' + (e && e.seq)); };
   // ---- estado propio
   const pos = {}, dead = new Set(), moriBox = new Set(), rec = [4, 4];
   D.blocks.forEach(b => { if (b.setup === 'mori') moriBox.add(b.id); else if (b.setup) pos[b.id] = b.setup; });

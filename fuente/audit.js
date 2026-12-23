@@ -58,7 +58,9 @@ const RULES = {
   'R3.2': 'Bloques: conservación (96 bloques) y bajas definitivas (8.7.3)'
 };
 const stats = {}; Object.keys(RULES).forEach(k => stats[k] = { ok: 0, bad: 0, ex: [] });
+const __REG=require('./indice/reg.js');
 function chk(id, cond, msg, ctx) {
+  __REG.rec('audit',id,!!cond,RULES[id]);
   const s = stats[id]; if (!s) throw new Error('regla desconocida ' + id);
   if (cond) s.ok++; else { s.bad++; if (s.ex.length < 3) s.ex.push((ctx && ctx.seed != null ? '[seed ' + ctx.seed + '] ' : '') + msg); }
 }

@@ -37,3 +37,6 @@ No se pudieron leer por límite del servicio de consulta: unas 50 páginas del F
 
 | Marcha forzada con bifurcación | Cada grupo que acaba en un lugar distinto paga su propia carta; una carta no cubre dos grupos (2011-09-16, 2011-12-20) | ✓ v8 `fork.force` |
 | Asedio con refuerzos (8.9.1/8.9.2/8.9.6) | Lectura literal del reglamento: un grupo propio de ≤2 bloques en el castillo puede quedarse dentro aunque hayan llegado refuerzos; el FAQ comunitario dice «siempre batalla» pero no es resolución del diseñador | LÍMITE documentado (oracle_ext R8.101) |
+
+| Control de recurso tras batalla | FAQ comunidad (sin ruling): solo cambia si gana el atacante | LÍMITE: el motor sigue 4.2 literal (cambia al entrar/pasar) |
+| Asedio tras retirada al castillo | Diseñador 2012-07-21: al turno siguiente | ✓ un combate por lugar y fase (R8.31) |
