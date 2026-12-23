@@ -4,7 +4,7 @@
  *  3. el registro no está desfasado (huellas de engine.js, data.js y de los archivos de prueba) y el índice no ha perdido ni cambiado frases (huella global).
  *  4. el reglamento no ha cambiado: re-extracción del PDF (ruta en REGLAMENTO_PDF; el PDF no está en el repositorio) y comparación por huella de cada frase.
  *  5. las dudas de interpretación (dudas.json) citan pruebas que existen y pasan; las que no tienen prueba propia se listan como límite.
- *  6. AUTOPRUEBA: se aplican 8 corrupciones al índice/registro/PDF simulado y cada una debe provocar al menos un error.
+ *  6. AUTOPRUEBA: se aplican 9 corrupciones al índice/registro/PDF simulado y cada una debe provocar al menos un error.
  * Uso: node audit_indice_reglas.js [--sin-vivo]    (salida ≠ 0 si hay error). */
 const fs = require('fs'), cp = require('child_process'), crypto = require('crypto'), path = require('path');
 process.chdir(__dirname);
@@ -27,6 +27,7 @@ function comprobar(idx, reg, pdfSet, dudas, vivo) {
     if (!['cubierta', 'no_normativa'].includes(f.estado)) E.push('frase ' + f.id + ' (' + f.sec + ') sin estado válido: ' + f.estado);
     if (f.estado === 'no_normativa' && !f.motivo) E.push('frase ' + f.id + ' no normativa sin motivo');
     if (f.estado === 'cubierta' && !(f.anclas && f.anclas.length)) E.push('frase ' + f.id + ' cubierta sin ancla');
+    if (f.estado === 'cubierta' && !((f.directas && f.directas.length) || (f.manuales && f.manuales.length))) E.push('frase ' + f.id + ' (' + f.sec + ') sin comprobación PROPIA (solo pruebas amplias): ' + f.ini);
     (f.anclas || []).forEach(k => { const l = labs[k]; if (!l) E.push('ancla inexistente ' + k + ' (frase ' + f.id + ')'); else if (l.f > 0 || l.p === 0) E.push('ancla ' + k + ' no pasa (p=' + l.p + ', f=' + l.f + ')'); });
   });
   Object.entries(labs).forEach(([k, l]) => { if (l.f > 0) E.push('la prueba ' + k + ' falla (' + l.f + ')'); });
@@ -76,7 +77,7 @@ const pdf = pdfConjunto();
 // el índice cubre páginas 2–12; las páginas 13–20 se declaran no normativas y NO se extraen: el PDF re-extraído solo llega hasta CREDITS, igual que el índice
 let errores = comprobar(IDX, REGJ, pdf.set, DUDAS);
 if (!SIN_VIVO) errores = errores.concat(vivo());
-// ---------- autoprueba: 8 corrupciones ----------
+// ---------- autoprueba: 9 corrupciones ----------
 const corrup = [
   ['quitar las anclas a una frase normativa', (i, r, p, d) => { const f = i.frases.find(f => f.estado === 'cubierta'); f.anclas = []; }],
   ['marcar una frase como hueco', (i, r, p, d) => { i.frases.find(f => f.estado === 'cubierta').estado = 'hueco'; }],
@@ -85,6 +86,7 @@ const corrup = [
   ['borrar una frase del índice', (i, r, p, d) => { i.frases.splice(5, 1); }],
   ['el PDF trae una frase nueva', (i, r, p, d) => { p.add('deadbeef0001'); }],
   ['registro desfasado (cambió el motor)', (i, r, p, d) => { r.hashes['engine.js'] = 'xxxx'; }],
+  ['quitar solo las anclas propias de una frase (queda con pruebas amplias)', (i, r, p, d) => { const f = i.frases.find(f => f.estado === 'cubierta' && f.directas && f.directas.length); f.directas = []; f.manuales = []; }],
   ['una duda cita una prueba inexistente', (i, r, p, d) => { d.push({ id: 'DX', prueba: 'inexistente#nada' }); }]
 ];
 const fallos = [];
@@ -92,13 +94,14 @@ corrup.forEach(([n, fn]) => { const i = clon(IDX), r = clon(REGJ), p = new Set(p
 // ---------- métricas y límites ----------
 const norm = IDX.frases.filter(f => f.estado === 'cubierta'), uso = {};
 norm.forEach(f => (f.anclas || []).forEach(k => uso[k] = (uso[k] || 0) + 1));
-const propia = f => (f.directas && f.directas.length) || (f.manuales && f.manuales.length) || (f.tipo === 'exacta' && (f.anclas || []).some(k => uso[k] <= 6));
+const propia = f => (f.directas && f.directas.length) || (f.manuales && f.manuales.length);
 const nPropia = norm.filter(propia).length, nDirecta = norm.filter(f => (f.directas && f.directas.length)).length, nManual = norm.filter(f => !(f.directas && f.directas.length) && f.manuales && f.manuales.length).length;
 const nHeredada = norm.filter(f => f.tipo === 'heredada').length;
 const LIMITES = [
-  `De ${norm.length} frases normativas, ${nPropia} tienen una comprobación propia (${nDirecta} con aserción específica de esa frase, ${nManual} con anclaje manual a una prueba concreta, el resto con una aserción de su sección citada por ≤6 frases) y ${norm.length - nPropia} dependen solo de pruebas amplias (citadas por más de 6 frases).`,
+  `De ${norm.length} frases normativas, ${nPropia} tienen una comprobación propia (${nDirecta} con aserción específica de esa frase, ${nManual} con anclaje manual a una prueba concreta, ninguna depende solo de pruebas amplias: pendientes sin comprobación propia = ${norm.length - nPropia}).`,
   `${nHeredada} frases solo se anclan por heredar la sección padre (no hay prueba de su sección exacta).`,
-  'Una frase «cubierta» significa que existe una prueba que ejerce la regla de su sección y pasa; el anclaje por sección NO demuestra que la prueba compruebe exactamente esa frase (salvo las ancladas por aserción específica).',
+  'Cada frase normativa tiene una aserción propia (etiqueta «F<sección>|<inicio de la frase>» o anclaje manual a una prueba concreta), pero que la aserción exista y pase no prueba que recoja TODOS los matices de la frase: es una comprobación de su idea central, escrita por el mismo autor.',
+  'Frases cuya comprobación propia es solo un INDICIO (la regla es de mesa o física y el motor no puede observarla del todo): 3.1 «Blocks on the board should be aligned» (solo se mide que la identidad quede oculta), 3.2 «nobori» (se mide que cada daimyo tiene líder y que los líderes protagonistas deciden la partida; el dibujo del estandarte no se mide), 3.3 «Discard piles cannot be examined» (se mide que la interfaz no ofrece vista de descartes, no que ningún jugador pueda recordarlos), 4.1 «circle» (se mide que todo lugar admite bloques), 5.2.2 «Before drawing these blocks… specify the location» (se mide que el robo recibe el lugar de destino; el orden físico de decirlo antes no es observable), 8.8.5 «stacking limit of the castle» y 9.3 «Mōri» (se miden los casos construidos, no todos los reglamentos de retirada posibles).',
   'La clasificación «no normativa» (ejemplos, componentes, títulos, historia y notas de diseño, páginas 13–20 sin extraer) la hizo una persona-modelo (yo) con reglas y una lista manual: puede haber una frase normativa mal clasificada.',
   'El índice, las pruebas y los modelos los escribió el mismo autor que el motor: el riesgo de error común (misma lectura equivocada) sigue existiendo; solo lo reduce el modelo independiente de combate y las fuentes distintas (PDF, FAQ).',
   'El PDF del reglamento no está en el repositorio (copyright): la comprobación de cambios del reglamento solo corre donde se aporte (REGLAMENTO_PDF).',

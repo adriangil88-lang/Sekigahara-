@@ -35,6 +35,7 @@ echo "== online 2 paginas"; timeout 250 python3 smoke_online.py 2>&1 | tail -8
 echo "== asincrono github simulado"; SECS=90 timeout 250 python3 smoke_async.py 2>&1 | grep -v "COMENT\|A poll\|entries" | tail -9
 echo "== modelo independiente de combate (300 partidas)"; node modelo_combate.js 300 2>&1 | tail -4
 echo "== pruebas por frase"; node indice/pruebas_frase.js 2>&1 | tail -3
+echo "== pruebas por frase 2"; node indice/pruebas_frase2.js 2>&1 | tail -3
 echo "== exh_siege"; timeout 900 node exh_siege.js 2>&1 | tail -2
 echo "== indice frase a frase (oraculo)"; node audit_indice_reglas.js 2>&1 | head -9
 echo "== visual 390x844"; PASOS=200 timeout 400 python3 smoke_visual.py 390x844 2>&1 | tail -3 | cut -c1-300

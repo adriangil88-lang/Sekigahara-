@@ -477,3 +477,19 @@ Motor: sin cambios (v20). Esta ronda no encontró ningún fallo real nuevo del m
 3. **Partidas reales:** no se aportaron registros; no se reprodujo ninguna partida real (declarado en el oráculo).
 4. **Dudas de interpretación** (`indice/dudas.json`, 6): 3 con prueba existente que pasa, 3 sin prueba propia (declaradas como límite en el oráculo, con su pregunta para una persona).
 5. **Prueba visual** (`smoke_visual.py`, Chromium headless con swiftshader): 390×844 y 844×390; jugando hasta batallas y asedios, ninguna ventana se sale de pantalla ni desborda, las ventanas se arrastran, 0 errores de consola. No medido: dispositivo real, gestos táctiles, rendimiento 3D; el juego no usa dados (tablas e Impacto). Observación: una ventana arrastrada puede quedar parcialmente fuera de pantalla por diseño (se puede volver a arrastrar).
+
+## Ronda v37 — todas las frases normativas con comprobación propia
+
+**Petición:** «Todas las frases tienen que tener comprobación propia» (en v36 solo 168 de 315 la tenían; 147 dependían de pruebas amplias).
+
+**Qué se hizo**
+- `indice/pruebas_frase2.js` pasa de 148 a 268 aserciones, cada una con etiqueta `F<sección>|<inicio de la frase>` que el índice ancla a esa frase exacta. Secciones nuevas: 2.1, 2.2, 3.1–3.3, 4.1, 4.2, 4.4, 5.2.1, 5.2.2, 6, 7.3.2, 7.3.4, 7.4.1, 7.4.3, 8.1, 8.2.4, 8.3.2, 8.3.3, 8.4.1, 8.4.2, 8.6.2, 8.6.3, 8.7.1–8.7.3, 8.8.1–8.8.5, 8.9.1, 8.9.5, 8.9.6, 8.10, 9.1, 9.3, 9.4 y 9.5.
+- El oráculo del índice (`audit_indice_reglas.js`) exige ahora comprobación PROPIA a toda frase normativa (aserción específica o anclaje manual a una prueba concreta). Ya no vale «cubierta por una prueba amplia». Autoprueba: 9 corrupciones, las 9 detectadas.
+- Resultado: 315 de 315 frases normativas con comprobación propia (297 con aserción específica, 18 con anclaje manual). Registro: 1020 etiquetas, 0 con fallos.
+- No se ha tocado el motor (`engine.js` idéntico al de v20). No ha aparecido ningún fallo real nuevo: las aserciones fallaron al principio por errores de las propias pruebas (por ejemplo, la cadena de retiradas se repite varias veces, los bloques ya desplegados caen antes de que el jugador elija bajas), no del motor.
+- Mutación sobre el motor (8 mutantes probados con `pruebas_frase2`): 7 detectados; el octavo (último bloque Mōri) es un mutante equivalente (con un único bloque en la caja, primero y último coinciden).
+
+**Límites (también dentro del oráculo)**
+- Una aserción que existe y pasa comprueba la idea central de la frase, no todos sus matices; la escribió el mismo autor que el motor.
+- Frases cuya comprobación es solo un indicio (reglas de mesa o físicas): 3.1 alineación de bloques, 3.2 nobori, 3.3 descartes no examinables, 4.1 círculo, 5.2.2 decir el lugar antes de robar, y los casos construidos de 8.8.5 y 9.3.
+- Siguen sin prueba propia las dudas D2, D3 y D6.

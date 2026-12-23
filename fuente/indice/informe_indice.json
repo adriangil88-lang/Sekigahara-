@@ -4,13 +4,14 @@
   "no_normativa": 128,
   "cubierta": 315
  },
- "propia": 168,
+ "propia": 315,
  "normativas": 315,
  "errores": [],
  "limites": [
-  "De 315 frases normativas, 168 tienen una comprobación propia (31 con aserción específica de esa frase, 18 con anclaje manual a una prueba concreta, el resto con una aserción de su sección citada por ≤6 frases) y 147 dependen solo de pruebas amplias (citadas por más de 6 frases).",
+  "De 315 frases normativas, 315 tienen una comprobación propia (297 con aserción específica de esa frase, 18 con anclaje manual a una prueba concreta, ninguna depende solo de pruebas amplias: pendientes sin comprobación propia = 0).",
   "0 frases solo se anclan por heredar la sección padre (no hay prueba de su sección exacta).",
-  "Una frase «cubierta» significa que existe una prueba que ejerce la regla de su sección y pasa; el anclaje por sección NO demuestra que la prueba compruebe exactamente esa frase (salvo las ancladas por aserción específica).",
+  "Cada frase normativa tiene una aserción propia (etiqueta «F<sección>|<inicio de la frase>» o anclaje manual a una prueba concreta), pero que la aserción exista y pase no prueba que recoja TODOS los matices de la frase: es una comprobación de su idea central, escrita por el mismo autor.",
+  "Frases cuya comprobación propia es solo un INDICIO (la regla es de mesa o física y el motor no puede observarla del todo): 3.1 «Blocks on the board should be aligned» (solo se mide que la identidad quede oculta), 3.2 «nobori» (se mide que cada daimyo tiene líder y que los líderes protagonistas deciden la partida; el dibujo del estandarte no se mide), 3.3 «Discard piles cannot be examined» (se mide que la interfaz no ofrece vista de descartes, no que ningún jugador pueda recordarlos), 4.1 «circle» (se mide que todo lugar admite bloques), 5.2.2 «Before drawing these blocks… specify the location» (se mide que el robo recibe el lugar de destino; el orden físico de decirlo antes no es observable), 8.8.5 «stacking limit of the castle» y 9.3 «Mōri» (se miden los casos construidos, no todos los reglamentos de retirada posibles).",
   "La clasificación «no normativa» (ejemplos, componentes, títulos, historia y notas de diseño, páginas 13–20 sin extraer) la hizo una persona-modelo (yo) con reglas y una lista manual: puede haber una frase normativa mal clasificada.",
   "El índice, las pruebas y los modelos los escribió el mismo autor que el motor: el riesgo de error común (misma lectura equivocada) sigue existiendo; solo lo reduce el modelo independiente de combate y las fuentes distintas (PDF, FAQ).",
   "El PDF del reglamento no está en el repositorio (copyright): la comprobación de cambios del reglamento solo corre donde se aporte (REGLAMENTO_PDF).",
